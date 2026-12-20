@@ -2,7 +2,7 @@
 
 Offline PLC programming, panel wiring and virtual commissioning software for Windows.
 
-**Website and download:** https://jeewarangamaleesha5-png.github.io/malex-automation-studio/
+**Website and download:** https://malex.maleesha.site/
 
 This repository contains the public download page only. It does not contain the application source code.
 
