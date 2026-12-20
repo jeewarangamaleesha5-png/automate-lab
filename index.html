@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081424">
+<meta name="color-scheme" content="dark">
+<title>Malex Automation Studio · Maleesha Jeewaranga Mihisara De Silva</title>
+<meta name="description" content="Malex Automation Studio - offline PLC programming, panel wiring and virtual commissioning software for Windows.">
+<meta name="author" content="Maleesha Jeewaranga Mihisara De Silva">
+<meta property="og:title" content="Malex Automation Studio">
+<meta property="og:description" content="PLC programming, panel wiring and virtual commissioning in one offline Windows application.">
+<meta property="og:image" content="images/1-ladder.jpg">
+<link rel="icon" href="images/favicon.png">
+<style>
+  :root {
+    --bg:#081424; --bg2:#0b1b30; --panel:#0f2440; --panel2:#132c4d; --line:#1e3d63;
+    --ink:#e8f0fa; --muted:#9bb1c9; --cyan:#35c3ea; --blue:#3b8cf0; --amber:#f0b45a;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--ink);
+    background:var(--bg); background-image:radial-gradient(1100px 520px at 78% -8%, #14407a55, transparent 70%); background-repeat:no-repeat; }
+  a { color:var(--cyan); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); }
+  nav { display:flex; align-items:center; gap:12px; height:64px; }
+  nav img { width:34px; height:34px; border-radius:8px; }
+  nav b { font-size:18px; letter-spacing:-.2px; }
+  nav .spacer { flex:1; }
+  nav a { color:var(--muted); text-decoration:none; font-size:14px; padding:6px 4px; }
+  nav a:hover { color:var(--ink); }
+  .hero { padding:56px 0 64px; display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center; }
+  .hero h1 { font-size:46px; line-height:1.08; margin:0 0 14px; letter-spacing:-1px; }
+  .hero h1 span { color:var(--cyan); }
+  .hero p { color:var(--muted); font-size:18px; margin:0 0 26px; }
+  .hero img { width:100%; border-radius:10px; border:1px solid var(--line); box-shadow:0 24px 60px #000a; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .button { display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:8px; font-weight:600; text-decoration:none; font-size:16px; border:0; cursor:pointer; }
+  .primary { background:linear-gradient(90deg,var(--cyan),var(--blue)); color:#04121f; box-shadow:0 8px 26px #2f86ee55; }
+  .primary:hover { filter:brightness(1.08); }
+  .primary[aria-disabled="true"] { background:#3a4f68; color:#c5d3e3; box-shadow:none; cursor:not-allowed; }
+  .secondary { color:var(--ink); border:1px solid #33557f; background:#0f244066; }
+  .secondary:hover { border-color:var(--cyan); }
+  .meta { margin-top:14px; font-size:13px; color:var(--muted); }
+  section { padding:56px 0 8px; }
+  h2 { font-size:30px; margin:0 0 8px; letter-spacing:-.4px; }
+  .lead { color:var(--muted); margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; color:#f3f8ff; }
+  .card p { margin:0; color:var(--muted); font-size:14.5px; }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figure img { width:100%; display:block; }
+  figcaption { padding:10px 14px; font-size:14px; color:var(--muted); }
+  ol.steps { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 20px 20px 44px; margin:0; }
+  ol.steps li { margin:6px 0; }
+  code { font:13px Consolas, monospace; background:var(--bg2); border:1px solid var(--line); border-radius:4px; padding:2px 6px; word-break:break-all; color:#cfe6ff; }
+  .notice { background:#2a210f; border:1px solid #5d4718; border-left:4px solid var(--amber); border-radius:8px; padding:14px 18px; font-size:14.5px; margin-top:18px; color:#f3e3c4; }
+  .info { background:var(--panel2); border-color:var(--line); border-left-color:var(--cyan); color:var(--ink); }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:15px; }
+  td { padding:11px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  td:first-child { color:var(--muted); width:34%; }
+  footer { margin-top:64px; background:#050d18; border-top:1px solid var(--line); color:var(--muted); padding:28px 0; font-size:14px; }
+  footer b { color:var(--ink); }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; padding:34px 0 44px; }
+    .hero h1 { font-size:36px; }
+    .grid, .shots { grid-template-columns:1fr; }
+    nav a.hide { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <img src="images/icon.png" alt="">
+      <b>Malex Automation Studio</b>
+      <span class="spacer"></span>
+      <a class="hide" href="#features">Features</a>
+      <a class="hide" href="#install">Install</a>
+      <a href="https://jeewarangamaleesha5-png.github.io/maleesha-portfolio/" rel="noopener">Portfolio</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>PLC engineering, <span>simulated end to end.</span></h1>
+        <p>Program ladder logic, wire 24 V DC and 230 V AC control panels, commission a 3D sorting cell and test 120 field device profiles - offline, in one Windows application.</p>
+        <div class="actions">
+          <a id="download" class="button primary" href="#" aria-disabled="true">⬇ Download for Windows</a>
+          <a class="button secondary" href="Malex-Automation-Studio-User-Guide.pdf" target="_blank" rel="noopener">User guide (PDF)</a>
+        </div>
+        <div class="meta" id="download-meta">Version 1.1.0 · Windows 10 / 11 (64-bit) · RAR 121.0 MB</div>
+      </div>
+      <img src="images/1-ladder.jpg" alt="Malex Automation Studio ladder editor with live PLC status">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features">
+    <h2>Features</h2>
+    <p class="lead">Built for students, technicians and automation engineers who want to practise without hardware.</p>
+    <div class="grid">
+      <div class="card"><h3>IEC-style programming</h3><p>Ladder, Structured Text, FBD and SFC with live monitoring, timers, counters and diagnostics.</p></div>
+      <div class="card"><h3>Panel wiring</h3><p>Start from a blank panel or the demo, add and delete devices, wire DC and AC terminals, probe voltages and find short circuits.</p></div>
+      <div class="card"><h3>3D virtual commissioning</h3><p>Conveyor, light curtain and pick-and-place gantry driven by your PLC program.</p></div>
+      <div class="card"><h3>Field Lab</h3><p>120 device profiles: sensors, VFDs, servos, analysers, meters and timer relays with fault injection.</p></div>
+      <div class="card"><h3>Test Bench &amp; Trace</h3><p>Automated logic tests and scan-accurate trigger capture with CSV export.</p></div>
+      <div class="card"><h3>Hardware profiles</h3><p>Configurable racks with digital and analog I/O cards and channel mapping.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <p class="lead">Every view runs on the same virtual PLC scan.</p>
+    <div class="shots">
+      <figure><img loading="lazy" src="images/6-blank-build.jpg" alt="Panel built from blank"><figcaption>Build your own panel from a blank enclosure</figcaption></figure>
+      <figure><img loading="lazy" src="images/3-plant.jpg" alt="3D sorting cell"><figcaption>3D sorting cell</figcaption></figure>
+      <figure><img loading="lazy" src="images/4-fieldlab.jpg" alt="Field Lab"><figcaption>Field Lab drive demo</figcaption></figure>
+      <figure><img loading="lazy" src="images/5-tests.jpg" alt="Test bench"><figcaption>Automated logic tests</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="lead">Five steps. The installer updates an older version automatically and keeps your projects.</p>
+    <ol class="steps">
+      <li>Download the RAR file and choose <b>Extract Here</b>. Windows 11 can open RAR files directly; on Windows 10 use WinRAR or 7-Zip.</li>
+      <li>Run <b>Malex-Automation-Studio-Setup-1.1.0.exe</b>.</li>
+      <li>If Windows shows <b>"Windows protected your PC"</b>, select <b>More info → Run anyway</b>. The installer is not code-signed.</li>
+      <li>Accept the licence agreement, then select <b>Install → Finish</b>.</li>
+      <li>Open <b>Malex Automation Studio</b> from the desktop or Start menu.</li>
+    </ol>
+    <div class="notice info"><b>Verify your download (optional).</b> SHA-256 of <i>Malex Automation Studio 1.1.0.rar</i>:<br><code>97529E333EF833E32BC3B390B6B15921048D46F7412F687F31E57BA747615A4C</code></div>
+  </section>
+
+  <section>
+    <h2>Details</h2>
+    <table>
+      <tr><td>Version</td><td>1.1.0</td></tr>
+      <tr><td>Platform</td><td>Windows 10 / 11, 64-bit · works offline</td></tr>
+      <tr><td>Download</td><td>RAR archive, 121.0 MB: installer, user guide (Sinhala), licence and third-party notices</td></tr>
+      <tr><td>User guide</td><td><a href="Malex-Automation-Studio-User-Guide.pdf" target="_blank" rel="noopener">English (PDF)</a> · <a href="Malex-Automation-Studio-User-Guide-Sinhala.pdf" target="_blank" rel="noopener">Sinhala edition (PDF)</a></td></tr>
+      <tr><td>Developer</td><td>Maleesha Jeewaranga Mihisara De Silva</td></tr>
+      <tr><td>Licence</td><td>Proprietary · free to install for personal and educational use · <a href="LICENSE.txt" target="_blank" rel="noopener">read the licence</a></td></tr>
+    </table>
+    <div class="notice">Simulation and training software only. It is not a safety system and must not be used to control or validate real machinery. Vendor names are used for reference only; this software is not affiliated with those companies.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Malex Automation Studio</b> · Copyright © 2026 Maleesha Jeewaranga Mihisara De Silva. All rights reserved.<br>
+    Redistribution or sale without written permission is prohibited.
+  </div>
+</footer>
+
+<script>
+  // Paste the Google Drive share link between the quotes, then upload this folder.
+  const DRIVE_LINK = "https://drive.google.com/file/d/1A_dbdkAaRfi0h9QGlfipR4JXrpESzXLM/view?usp=sharing";
+
+  const button = document.getElementById("download");
+  const meta = document.getElementById("download-meta");
+  const id = DRIVE_LINK.match(/\/d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);
+  if (id) {
+    // Large Drive files show a virus-scan notice; visitors select "Download anyway".
+    button.href = "https://drive.google.com/uc?export=download&id=" + (id[1] || id[2]);
+    button.setAttribute("aria-disabled", "false");
+    button.rel = "noopener";
+  } else {
+    button.textContent = "Download coming soon";
+    meta.textContent = "Version 1.1.0 · Windows 10 / 11 (64-bit) · Download link not yet published";
+    button.addEventListener("click", (event) => event.preventDefault());
+  }
+</script>
+</body>
+</html>
