@@ -18,6 +18,10 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-Automate Lab 1.4.3 for Windows 10/11 (64-bit): https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.4.3/Automate-Lab-Setup-1.4.3.exe
+[Automate Lab 1.6.0 — Windows x64 installer](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe) · 122.1 MB · unsigned.
 
-SHA-256: `53F197103EBB72C82A63188BE937BB17DF7CBE1F6997FF24E66DECF69951EF70`
+SHA-256: `752938AA04A838E60FCE15AB60CC2AFC707950A6DDF6797C0F7394E2A368353A`
+
+Circuit Lab includes wire and node tools, signed electrical readings, transient and AC analysis,
+reversible load-fault comparisons, converter studies and a separate educational three-phase feeder worksheet.
+Start with the [voltage-divider exercise](https://malex.maleesha.site/#quick-start).
