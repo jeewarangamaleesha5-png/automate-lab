@@ -5,7 +5,6 @@
   const byId = id => document.getElementById(id);
   const githubHome = 'https://github.com/' + site.repo;
   const api = 'https://api.github.com/repos/' + site.repo;
-  const text = (en, si) => document.documentElement.lang === 'si' ? si : en;
   const ttl = 15 * 60 * 1000;
   const cacheKey = 'automatelab.downloads.v2.' + site.version;
   let counts = { total:site.total, featured:site.featured, at:site.verifiedAt, status:'snapshot' };
@@ -84,9 +83,9 @@
     byId('dl-current').textContent = nf.format(counts.featured);
     const when = new Date(counts.at).toISOString().slice(0,16).replace('T',' ') + ' UTC';
     const prefix = counts.status === 'unavailable'
-      ? text('Live count unavailable. Last verified: ', 'දැනට live ගණන ගන්න බැහැ. තහවුරු කළ අවසන් අගය: ')
-      : text('Checked: ', 'පරීක්ෂා කළේ: ');
-    byId('dl-status').textContent = text('GitHub installer downloads, not unique users. ', 'GitHub installer downloads ගණනයි; මෙය වෙන වෙනම users ගණන නොවේ. ') + prefix + when + '.';
+      ? 'Live count unavailable. Last verified: '
+      : 'Checked: ';
+    byId('dl-status').textContent = 'GitHub installer downloads, not unique users. ' + prefix + when + '.';
   }
   function cleanRecord(r) {
     return r && Number.isSafeInteger(r.issue) && r.issue > 0 && Number.isSafeInteger(r.authorId) && r.authorId > 0 &&
@@ -113,19 +112,19 @@
     const amount = byId('review-amount');
     if (reviews === null) {
       mean.textContent = '—';
-      amount.textContent = text('Approved reviews', 'අනුමත reviews');
-      feed.replaceChildren(element('p',feedError ? text('Reviews are temporarily unavailable.', 'දැනට reviews ලබාගත නොහැක.') : text('Loading approved reviews…','අනුමත reviews ලබාගනිමින්…')));
+      amount.textContent = 'Approved reviews';
+      feed.replaceChildren(element('p',feedError ? 'Reviews are temporarily unavailable.' : 'Loading approved reviews…'));
       return;
     }
     const count = reviews.length;
     mean.textContent = count ? (reviews.reduce((sum,r) => sum+r.stars,0) / count).toFixed(1) + ' / 5' : '—';
-    amount.textContent = text(`${count} approved review${count === 1 ? '' : 's'}`, `අනුමත reviews: ${count}`);
+    amount.textContent = `${count} approved review${count === 1 ? '' : 's'}`;
     feed.replaceChildren();
     if (!count) {
       const empty = element('div', undefined,'empty-review');
       const stars = element('span','☆☆☆☆☆','outline-stars');
       stars.setAttribute('aria-hidden','true');
-      empty.append(stars, element('strong',text('No reviews yet.', 'තවම අනුමත reviews නැහැ.')), element('p',text('Be the first to share a build, a lesson or something we can improve.', 'ඔයා හදපු දෙයක්, ඉගෙනගත්ත දෙයක් හෝ වැඩිදියුණු කරන්න ඕන තැනක් ගැන ලියන්න.')));
+      empty.append(stars, element('strong','No reviews yet.'), element('p','Be the first to share a build, a lesson or something we can improve.'));
       feed.append(empty);
       return;
     }
@@ -136,7 +135,7 @@
       source.href = `${githubHome}/issues/${r.issue}`;
       source.target = '_blank'; source.rel = 'noopener noreferrer';
       const stars = element('span','★'.repeat(r.stars)+'☆'.repeat(5-r.stars),'review-stars');
-      stars.setAttribute('aria-label',text(`${r.stars} out of five stars`,`තරු 5න් ${r.stars}`));
+      stars.setAttribute('aria-label',`${r.stars} out of five stars`);
       heading.append(source,stars);
       article.append(heading,element('p',r.comment),element('small','v'+r.version+' · '+r.approvedAt.slice(0,10)));
       feed.append(article);
@@ -150,7 +149,7 @@
   function renderForm() {
     selected = Number(stars.find(s => s.checked)?.value || 0);
     for (const label of labels) label.classList.toggle('is-filled', Number(label.dataset.star) <= (preview||selected));
-    byId('rating-text').textContent = selected ? text(`${selected} of 5 stars`, `තරු 5න් ${selected}`) : text('Choose 1–5 stars', 'තරු 1–5ක් තෝරන්න');
+    byId('rating-text').textContent = selected ? `${selected} of 5 stars` : 'Choose 1–5 stars';
     byId('chars').textContent = note.value.length + ' / 500';
   }
   for (const radio of stars) radio.addEventListener('change', () => { preview=0; renderForm(); });
@@ -162,7 +161,7 @@
     event.preventDefault();
     const comment = cleanComment(note.value);
     if (!selected || comment.length < 5 || comment.length > 500) {
-      if (comment.length < 5 || comment.length > 500) note.setCustomValidity(text('Write a comment of 5 to 500 characters.', 'අකුරු 5ත් 500ත් අතර අදහසක් ලියන්න.'));
+      if (comment.length < 5 || comment.length > 500) note.setCustomValidity('Write a comment of 5 to 500 characters.');
       form.reportValidity(); return;
     }
     const link = new URL(githubHome + '/issues/new');
@@ -170,14 +169,10 @@
     link.searchParams.set('title', `[Review] ${selected}/5 · Automate Lab ${site.version}`);
     link.searchParams.set('body', `${site.marker}\nRating: ${selected}/5\nVersion: ${site.version}\n\nComment:\n${comment}`);
     const status = byId('review-submit-status');
-    const follow = element('a',text('Open your review on GitHub','GitHub එකේ review එක විවෘත කරන්න'));
+    const follow = element('a','Open your review on GitHub');
     follow.href=link.href; follow.target='_blank'; follow.rel='noopener noreferrer';
-    status.replaceChildren(document.createTextNode(text('Finish with Create on GitHub. Nothing is submitted yet. ', 'GitHub එකේ Create ඔබා අවසන් කරන්න. තවම submit වී නැහැ. ')), follow);
+    status.replaceChildren(document.createTextNode('Finish with Create on GitHub. Nothing is submitted yet. '), follow);
     window.open(link.href,'_blank','noopener,noreferrer');
-  });
-  document.addEventListener('site:language', () => {
-    renderCounts(); renderReviews(); renderForm();
-    byId('review-submit-status').replaceChildren();
   });
   renderForm();
   void loadCounts();

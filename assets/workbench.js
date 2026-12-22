@@ -2,8 +2,6 @@
 (() => {
   const root = document.documentElement;
   const byId = id => document.getElementById(id);
-  const isSinhala = () => root.lang === 'si';
-  const words = (en,si) => isSinhala() ? si : en;
   const tabs = Array.from(document.querySelectorAll('[data-mode]'));
   const image = byId('workspace-image');
   let active = 0;
@@ -17,11 +15,11 @@
     });
     const tab = tabs[active];
     image.src = tab.dataset.src;
-    image.alt = words(tab.dataset.altEn, tab.dataset.altSi);
+    image.alt = tab.dataset.alt;
     byId('screen-link').href = tab.dataset.src;
-    byId('screen-link').setAttribute('aria-label', words('Open full-size screenshot: ', 'සම්පූර්ණ screenshot එක බලන්න: ') + image.alt);
+    byId('screen-link').setAttribute('aria-label', 'Open full-size screenshot: ' + image.alt);
     byId('screen-panel').setAttribute('aria-labelledby', tab.id);
-    byId('screen-caption').textContent = words(tab.dataset.captionEn, tab.dataset.captionSi);
+    byId('screen-caption').textContent = tab.dataset.caption;
     byId('frame-num').textContent = String(active+1).padStart(2,'0') + ' / ' + String(tabs.length).padStart(2,'0');
     if (focus) tab.focus({preventScroll:true});
   }
@@ -59,23 +57,8 @@
   });
   matchMedia('(min-width:1001px)').addEventListener('change', closeMenu);
 
-  function setLanguage(lang) {
-    root.lang = lang === 'si' ? 'si' : 'en';
-    byId('language-target').textContent = words('සිංහල','English');
-    byId('language').setAttribute('aria-label', words('සිංහලෙන් බලන්න','View in English'));
-    byId('language').setAttribute('aria-pressed', String(isSinhala()));
-    byId('review-body').placeholder = words('What did you build or test?', 'ඔයා හදපු හෝ පරීක්ෂා කරපු දේ මොකක්ද?');
-    menu.setAttribute('aria-label', words('Menu','මෙනුව'));
-    byId('supply').setAttribute('aria-label',words('Supply voltage','සැපයුම් වෝල්ටීයතාව'));
-    byId('r2').setAttribute('aria-label',words('Load resistance R2','R2 ප්‍රතිරෝධය'));
-    closeMenu(); switchTab(active);
-    try { localStorage.setItem('automate-lab.site.lang',root.lang); } catch { /* Optional preference only. */ }
-    document.dispatchEvent(new Event('site:language'));
-  }
-  let remembered = 'en';
-  try { remembered = localStorage.getItem('automate-lab.site.lang') || 'en'; } catch {}
-  setLanguage(remembered);
-  byId('language').addEventListener('click', () => setLanguage(isSinhala() ? 'en' : 'si'));
+  root.lang = 'en';
+  switchTab(0);
 
   const supply = byId('supply');
   const resistor = byId('r2');
@@ -97,14 +80,64 @@
     const label = byId('copy-label');
     try {
       await navigator.clipboard.writeText(byId('sha-value').textContent.trim());
-      label.textContent = words('Copied','Copy කළා');
+      label.textContent = 'Copied';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(byId('sha-value'));
       const selected = getSelection();
       selected.removeAllRanges(); selected.addRange(range);
-      label.textContent = words('Selected','තෝරාගත්තා');
+      label.textContent = 'Selected';
     }
     setTimeout(() => { label.textContent = 'Copy'; },2000);
+  });
+})();
+
+// Full-size images are still ordinary links when scripting or dialogs are unavailable.
+(() => {
+  const dialog = document.getElementById('gallery-dialog');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const links = Array.from(document.querySelectorAll('#screenshots [data-gallery-image]'));
+  if (!links.length) return;
+  const image = document.getElementById('gallery-full');
+  const close = document.getElementById('gallery-close');
+  let index = 0;
+  let opener = null;
+  function display(i) {
+    index = (i + links.length) % links.length;
+    const link = links[index];
+    const title = link.dataset.title || link.textContent.trim();
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt || title;
+    document.getElementById('gallery-counter').textContent = `${index + 1} / ${links.length}`;
+    document.getElementById('gallery-title').textContent = title;
+    document.getElementById('gallery-description').textContent = link.dataset.caption || 'Screenshot from the Automate Lab workspace.';
+    document.getElementById('gallery-original').href = link.href;
+  }
+  links.forEach((link,i) => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    opener = link;
+    display(i);
+    dialog.showModal();
+    document.documentElement.classList.add('viewing-shot');
+    close.focus({preventScroll:true});
+  }));
+  close.addEventListener('click', () => dialog.close());
+  document.getElementById('gallery-prev').addEventListener('click', () => display(index - 1));
+  document.getElementById('gallery-next').addEventListener('click', () => display(index + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      display(index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('viewing-shot');
+    opener?.focus({preventScroll:true});
   });
 })();
