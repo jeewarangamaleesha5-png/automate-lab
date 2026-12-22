@@ -141,3 +141,45 @@
     opener?.focus({preventScroll:true});
   });
 })();
+
+// Filter the publicly listed component names. Search stays in this browser.
+(() => {
+  const field = document.getElementById('part-filter');
+  const clear = document.getElementById('clear-part-filter');
+  const result = document.getElementById('part-result');
+  const families = Array.from(document.querySelectorAll('#part-families [data-family]'));
+  if (!field || !clear || !result || !families.length) return;
+  const previous = new Map();
+  let filtering = false;
+  const normal = value => value.toLowerCase().replace(/[-_/]/g, ' ').replace(/\s+/g, ' ').trim();
+  function filterParts() {
+    const words = normal(field.value).split(' ').filter(Boolean);
+    if (words.length && !filtering) {
+      families.forEach(family => previous.set(family, family.open));
+    }
+    let matches = 0;
+    let groups = 0;
+    for (const family of families) {
+      let count = 0;
+      for (const item of family.querySelectorAll('li')) {
+        const keywords = normal(family.dataset.family + ' ' + item.textContent);
+        item.hidden = !words.every(word => keywords.includes(word));
+        if (!item.hidden) count++;
+      }
+      family.hidden = count === 0;
+      family.querySelector('summary small').textContent = String(count);
+      if (words.length) family.open = count > 0;
+      else if (filtering) family.open = previous.get(family) || false;
+      matches += count;
+      if (count) groups++;
+    }
+    filtering = words.length > 0;
+    result.textContent = matches ? `${matches} component${matches === 1 ? '' : 's'} · ${groups} ${groups === 1 ? 'category' : 'categories'}` : 'No components match this search.';
+  }
+  field.addEventListener('input', filterParts);
+  clear.addEventListener('click', () => {
+    field.value = '';
+    filterParts();
+    field.focus();
+  });
+})();

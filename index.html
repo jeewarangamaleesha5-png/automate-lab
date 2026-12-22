@@ -6,16 +6,16 @@
 <meta name="theme-color" content="#102a2f">
 <meta name="color-scheme" content="light dark">
 <title>Automate Lab · PLC &amp; Circuit Simulation Workbench</title>
-<meta name="description" content="Automate Lab 1.6.0 for Windows: draw electronic circuits, study faults and waveforms, and test PLC ladder logic on simulated machines. Works offline.">
+<meta name="description" content="Build your own machine with 121 station components. Run a shared 2D and 3D simulation, connect virtual PLC I/O, and study pneumatic and electronic circuits offline on Windows.">
 <meta name="author" content="Maleesha Jeewaranga Mihisara De Silva">
 <meta property="og:title" content="Automate Lab">
-<meta property="og:description" content="PLC programming, electronic circuit simulation and electrical engineering studies in one offline Windows application.">
-<meta property="og:image" content="https://malex.maleesha.site/images/circuit-lab-bode-1-6.jpg">
+<meta property="og:description" content="Design your own station, test PLC logic and analyse circuits in one offline Windows workbench. Automate Lab 1.8.0 starts empty and includes 121 station components.">
+<meta property="og:image" content="https://malex.maleesha.site/images/station-3d-1-8.jpg">
 <meta property="og:url" content="https://malex.maleesha.site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Automate Lab">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://malex.maleesha.site/images/circuit-lab-bode-1-6.jpg">
+<meta name="twitter:image" content="https://malex.maleesha.site/images/station-3d-1-8.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,18 +26,18 @@
       "name": "Automate Lab",
       "url": "https://malex.maleesha.site/",
       "applicationCategory": "EducationalApplication",
-      "applicationSubCategory": "PLC programming, circuit simulation and educational electrical analysis",
+      "applicationSubCategory": "PLC programming, machine kinematics, pneumatics and circuit simulation",
       "operatingSystem": "Windows 10, Windows 11",
-      "softwareVersion": "1.6.0",
-      "description": "Offline PLC programming, Circuit Lab analysis, panel wiring and virtual machine commissioning for Windows.",
-      "image": "https://malex.maleesha.site/images/circuit-lab-bode-1-6.jpg",
+      "softwareVersion": "1.8.0",
+      "description": "Blank-first Windows simulation software for building an original station in 2D and 3D, programming its virtual PLC, and testing electronic and pneumatic circuits.",
+      "image": "https://malex.maleesha.site/images/station-3d-1-8.jpg",
       "screenshot": [
-        "https://malex.maleesha.site/images/circuit-lab-bode-1-6.jpg",
-        "https://malex.maleesha.site/images/machines-batch-mixer.jpg",
+        "https://malex.maleesha.site/images/station-3d-1-8.jpg",
+        "https://malex.maleesha.site/images/station-plan-1-8.jpg",
         "https://malex.maleesha.site/images/1-ladder.jpg",
-        "https://malex.maleesha.site/images/6-blank-build.jpg"
+        "https://malex.maleesha.site/images/circuit-lab-bode-1-6.jpg"
       ],
-      "downloadUrl": "https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe",
+      "downloadUrl": "https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.8.0/Automate-Lab-Setup-1.8.0.exe",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -52,7 +52,19 @@
       "copyrightHolder": {
         "@id": "https://maleesha.site/#maleesha"
       },
-      "copyrightYear": 2026
+      "copyrightYear": 2026,
+      "releaseNotes": "https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.8.0",
+      "fileSize": "122121337 bytes",
+      "featureList": [
+        "121 station components in 13 categories",
+        "Shared Machines and 3D Cell simulation",
+        "Manual and virtual PLC control",
+        "Ladder, ST, FBD and SFC programming",
+        "Numbered-port pneumatics",
+        "Circuit Lab transient and AC studies",
+        "Motion history and PLC trace",
+        "Whole-project and selective section export"
+      ]
     },
     {
       "@type": "Person",
@@ -71,14 +83,14 @@
 </script>
 <link rel="canonical" href="https://malex.maleesha.site/">
 <link rel="icon" href="images/favicon.png">
-<link rel="stylesheet" href="assets/workbench.css?v=7d5d01c892">
-<script src="assets/workbench.js?v=9dcc8a3c82" defer></script>
+<link rel="stylesheet" href="assets/workbench.css?v=e941deaa52">
+<script src="assets/workbench.js?v=8af7c435df" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead" id="top"><div class="wrap nav-inner">
   <a class="brand" href="#top" aria-label="Automate Lab"><img src="images/icon.png" alt="" width="34" height="34"><b>Automate<span>Lab</span></b></a>
   <nav id="site-nav" aria-label="Main navigation">
-    <a href="#features">Workspaces</a><a href="#quick-start">Try a circuit</a><a href="#release">Release notes</a><a href="#install">Install</a>
+    <a href="#features">Workspaces</a><a href="#parts-library">Parts</a><a href="#quick-start">Try a circuit</a><a href="#release">Release notes</a><a href="#install">Install</a>
     <a href="#screenshots">Gallery</a><a href="#reviews">Reviews</a>
   </nav>
   <div class="head-actions">
@@ -88,22 +100,22 @@
 <section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
   <div class="hero-copy"><p class="eyebrow on-dark"><span class="status-dot"></span>Offline simulation workbench</p>
   <h1 id="hero-title">From circuit<br><em>to control.</em></h1>
-  <p class="hero-lede">Draw electronic circuits, write PLC logic and watch it run on a virtual machine. One offline workbench for Windows.</p>
-  <div class="hero-actions"><a id="download" class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download for Windows</a><a class="hero-second" href="#quick-start">Try a circuit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
-  <div id="download-meta" class="micro hero-meta">v1.6.0<i></i>WINDOWS 10 / 11 · x64<i></i>122.1 MB</div></div>
+  <p class="hero-lede">Start with an empty floor. Place motors, conveyors and sensors, then run your machine in 2D or 3D. Control it by hand or with your own PLC program, entirely offline.</p>
+  <div class="hero-actions"><a id="download" class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.8.0/Automate-Lab-Setup-1.8.0.exe" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download for Windows</a><a class="hero-second" href="#quick-start">Try a circuit<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <div id="download-meta" class="micro hero-meta">v1.8.0<i></i>WINDOWS 10 / 11 · x64<i></i>122.1 MB</div></div>
   <div class="viewer" id="workbench-preview"><div class="viewer-top"><span class="corner-icon" aria-hidden="true">⌗</span><span>Workspace viewer</span><span class="viewer-count" id="frame-num">01 / 04</span></div>
-  <div id="screen-panel" role="tabpanel" aria-labelledby="tab-circuit"><a class="capture" id="screen-link" href="images/circuit-lab-bode-1-6.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot">
-  <img id="workspace-image" src="images/circuit-lab-bode-1-6.jpg" width="1440" height="860" fetchpriority="high" alt="An RC filter with its Bode plot"><span class="expand-image"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></span></a>
-  <div class="viewer-caption"><span class="capture-light"></span><span id="screen-caption">Circuit Lab / Frequency response</span></div></div>
-  <div class="workspace-tabs" role="tablist" aria-label="Workspace screenshot"><button type="button" id="tab-circuit" role="tab" aria-controls="screen-panel" aria-selected="true" tabindex="0" data-mode="circuit" data-src="images/circuit-lab-bode-1-6.jpg" data-caption="Circuit Lab / Frequency response" data-alt="An RC filter with its Bode plot"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg>Circuits</button>
+  <div id="screen-panel" role="tabpanel" aria-labelledby="tab-cell"><a class="capture" id="screen-link" href="images/station-3d-1-8.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot">
+  <img id="workspace-image" src="images/station-3d-1-8.jpg" width="1440" height="860" fetchpriority="high" alt="Empty 3D Cell with the Mechanical component library open in Automate Lab 1.8.0"><span class="expand-image"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></span></a>
+  <div class="viewer-caption"><span class="capture-light"></span><span id="screen-caption">3D Cell / Blank floor and mechanical library</span></div></div>
+  <div class="workspace-tabs" role="tablist" aria-label="Workspace screenshot"><button type="button" id="tab-cell" role="tab" aria-controls="screen-panel" aria-selected="true" tabindex="0" data-mode="cell" data-src="images/station-3d-1-8.jpg" data-caption="3D Cell / Blank floor and mechanical library" data-alt="Empty 3D Cell with the Mechanical component library open in Automate Lab 1.8.0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7 5l9 5"/></svg>3D Cell</button>
+<button type="button" id="tab-machines" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="machines" data-src="images/station-plan-1-8.jpg" data-caption="Machines / Empty plan and sensor library" data-alt="Empty Machines floor with the Sensor library open in Automate Lab 1.8.0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 21h16M5 15l2-6 4 1 4-6 3 2-4 7-4-1-2 4"/><circle cx="16" cy="4" r="2"/></svg>Machines</button>
 <button type="button" id="tab-ladder" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="ladder" data-src="images/1-ladder.jpg" data-caption="PLC editor / Live ladder logic" data-alt="PLC ladder networks with live I/O"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18M21 3v18M3 8h5m0-3v6m4-6v6m0-3h9M3 16h7m5 0h6m-9-3c-2 2-2 4 0 6m2-6c2 2 2 4 0 6"/></svg>Ladder</button>
-<button type="button" id="tab-machines" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="machines" data-src="images/machines-batch-mixer.jpg" data-caption="Machines / Batch mixer by weight" data-alt="A batch mixer, PLC valves and load-cell reading"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 21h16M5 15l2-6 4 1 4-6 3 2-4 7-4-1-2 4"/><circle cx="16" cy="4" r="2"/></svg>Machines</button>
-<button type="button" id="tab-cell" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="cell" data-src="images/3-plant.jpg" data-caption="3D Cell / Sorting station" data-alt="A conveyor, light curtain and pick-and-place gantry"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7 5l9 5"/></svg>3D Cell</button></div>
-  <noscript><p class="no-js-tour">Screenshots: <a href="images/circuit-lab-bode-1-6.jpg">Circuits</a> · <a href="images/1-ladder.jpg">Ladder</a> · <a href="images/machines-batch-mixer.jpg">Machines</a> · <a href="images/3-plant.jpg">3D Cell</a></p></noscript>
+<button type="button" id="tab-circuit" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="circuit" data-src="images/circuit-lab-bode-1-6.jpg" data-caption="Circuit Lab / Frequency response" data-alt="An RC filter with its Bode plot"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg>Circuits</button></div>
+  <noscript><p class="no-js-tour">Screenshots: <a href="images/circuit-lab-bode-1-6.jpg">Circuits</a> · <a href="images/1-ladder.jpg">Ladder</a> · <a href="images/station-plan-1-8.jpg">Machines</a> · <a href="images/station-3d-1-8.jpg">3D Cell</a></p></noscript>
   </div>
 </div><div class="hero-stripe"><div class="wrap stripe-inner"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Windows desktop</span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></svg>Works offline</span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 3 5 3 2 4v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 1Zm0 0v15"/></svg>Free for personal &amp; educational use</span></div></div></section>
 <section class="wrap section" id="features"><div class="section-mark"><span>01</span><i></i>Inside the workbench</div>
-  <div class="section-intro"><h2>Three ways to build.</h2><p>Pick the workspace that fits the question you want to test.</p></div>
+  <div class="section-intro"><h2>What will you build?</h2><p>Pick the workspace that fits the question you want to test.</p></div>
   <div class="bench-grid"><article class="bench-card" data-accent="circuit">
       <div class="card-key"><span class="icon-square"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg></span><span class="index">BENCH / 01</span></div>
       <div class="card-tag">ANALOG / DIGITAL</div><h3>Circuit analysis</h3>
@@ -118,18 +130,39 @@
     </article>
 <article class="bench-card" data-accent="machines">
       <div class="card-key"><span class="icon-square"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 21h16M5 15l2-6 4 1 4-6 3 2-4 7-4-1-2 4"/><circle cx="16" cy="4" r="2"/></svg></span><span class="index">BENCH / 03</span></div>
-      <div class="card-tag">MOTION / PROCESS</div><h3>Virtual machines</h3>
-      <p>Sort boxes with photo-eyes and a pusher, or use load-cell feedback to fill, mix and discharge a batch. Your ladder drives the machine.</p>
-      <a class="text-action" href="images/machines-batch-mixer.jpg" data-tour="machines">View workspace<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <div class="card-tag">MOTION / PROCESS</div><h3>Machine design in 2D &amp; 3D</h3>
+      <p>Place equipment on a blank floor in Machines or 3D Cell. Link a motor to a gearbox, set its ratio and switch views while the same shaft keeps turning.</p>
+      <a class="text-action" href="images/station-plan-1-8.jpg" data-tour="machines">View workspace<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
     </article></div>
+<section id="parts-library" class="station-section" aria-labelledby="parts-title">
+  <div class="section-mark"><span>1.8</span><i></i>Station library</div>
+  <div class="section-intro"><h2 id="parts-title">121 parts. An empty floor.</h2><p>Every new project starts stopped, with no sample machine or program. Choose what goes in it. These are the components available in Machines and 3D Cell.</p></div>
+  <ol class="station-path">
+    <li><span>01 / PLACE</span><h3>Lay out a station</h3><p>Place a motor, gearbox and conveyor. Set dimensions, position and heading in either view.</p></li>
+    <li><span>02 / CONNECT</span><h3>Choose what drives it</h3><p>Link the motor shaft to the gearbox. Run manually, or map virtual PLC signals, such as a motor command at <code>Q0.1</code> and a photoeye at <code>I0.1</code>.</p></li>
+    <li><span>03 / MEASURE</span><h3>Check the result</h3><p>At 600 rpm, a 3:1 reducer should give 200 rpm. Read the output, switch from plan to 3D without restarting, or pause to review motion history.</p></li>
+  </ol>
+  <div class="part-search js-only"><label for="part-filter">Find a station component</label><div><input id="part-filter" type="search" placeholder="Try gearbox, reed or load cell" aria-controls="part-families" autocomplete="off"><button id="clear-part-filter" type="button" class="mini-btn">Clear</button></div><small id="part-result" role="status" aria-live="polite">121 components · 13 categories</small></div>
+  <div class="part-families" id="part-families"><details class="part-family" data-family="Mechanical"><summary><span>Mechanical</span><small>24</small></summary><ul><li>Shaft</li><li>Coupling</li><li>Bearing</li><li>Pulley</li><li>Sprocket</li><li>Spur gear</li><li>Helical gear</li><li>Bevel gear</li><li>Worm gear</li><li>Gearbox</li><li>Motor gearbox</li><li>Belt transmission</li><li>Chain drive</li><li>Clutch</li><li>Overload-disconnecting torque limiter</li><li>Flywheel</li><li>Compression spring</li><li>Piston</li><li>Linear guide</li><li>Crankshaft</li><li>Connecting rod / slider-crank</li><li>Ball screw</li><li>Lead screw</li><li>Rack &amp; pinion</li></ul></details>
+<details class="part-family" data-family="Motors"><summary><span>Motors</span><small>6</small></summary><ul><li>AC induction motor</li><li>DC motor</li><li>BLDC motor</li><li>Servo motor</li><li>Stepper motor</li><li>Linear motor</li></ul></details>
+<details class="part-family" data-family="Drives"><summary><span>Drives</span><small>2</small></summary><ul><li>Variable frequency drive (VFD)</li><li>Servo drive</li></ul></details>
+<details class="part-family" data-family="Pneumatics"><summary><span>Pneumatics</span><small>13</small></summary><ul><li>Air compressor</li><li>Filter-regulator-lubricator (FRL)</li><li>Pneumatic tube</li><li>Air flow control valve</li><li>Pressure regulator</li><li>Air receiver tank</li><li>3/2 NC valve</li><li>5/2 valve</li><li>5/3 closed-centre valve</li><li>Solenoid valve (3/2 NC)</li><li>Single-acting cylinder</li><li>Double-acting cylinder</li><li>Pneumatic rotary actuator</li></ul></details>
+<details class="part-family" data-family="Hydraulics"><summary><span>Hydraulics</span><small>10</small></summary><ul><li>Hydraulic pump</li><li>Hydraulic filter</li><li>Hydraulic pipe</li><li>Hydraulic flow control valve</li><li>Pressure relief valve</li><li>Hydraulic reservoir</li><li>Hydraulic directional valve (4/3)</li><li>Hydraulic cylinder</li><li>Hydraulic motor</li><li>Hydraulic pressure gauge</li></ul></details>
+<details class="part-family" data-family="Material handling"><summary><span>Material handling</span><small>25</small></summary><ul><li>Belt conveyor</li><li>Roller conveyor</li><li>Carton workpiece</li><li>Bottle workpiece</li><li>Metal workpiece</li><li>Pallet</li><li>Automatic feeder</li><li>Bottle feeder</li><li>Collection bin</li><li>Pusher mechanism</li><li>Sorting gate</li><li>Clamping mechanism</li><li>Lifting platform</li><li>Hydraulic press slide</li><li>CNC table (linear axis)</li><li>Turntable</li><li>Drilling head</li><li>Rotary cutting head</li><li>Pick arm (rotary axis)</li><li>Parallel gripper</li><li>Vacuum gripper</li><li>Hopper</li><li>Mixing tank</li><li>Filling nozzle</li><li>Packaging mechanism</li></ul></details>
+<details class="part-family" data-family="Sensors"><summary><span>Sensors</span><small>11</small></summary><ul><li>Proximity sensor</li><li>Inductive sensor</li><li>Capacitive sensor</li><li>Diffuse photoelectric sensor</li><li>Vision camera (item class)</li><li>Ultrasonic distance sensor</li><li>Retro-reflective photoeye</li><li>Beam reflector</li><li>Limit switch</li><li>Magnetic reed switch</li><li>Incremental encoder</li></ul></details>
+<details class="part-family" data-family="Measurement"><summary><span>Measurement</span><small>5</small></summary><ul><li>Load cell / weighing zone</li><li>Pressure transmitter</li><li>Flow meter</li><li>Temperature sensor</li><li>Level sensor</li></ul></details>
+<details class="part-family" data-family="Control"><summary><span>Control</span><small>4</small></summary><ul><li>PLC monitor</li><li>Control relay</li><li>On-delay timer</li><li>Pulse counter</li></ul></details>
+<details class="part-family" data-family="Safety training"><summary><span>Safety training</span><small>2</small></summary><ul><li>Emergency stop (latched)</li><li>Safety relay (training only)</li></ul></details>
+<details class="part-family" data-family="Displays"><summary><span>Displays</span><small>3</small></summary><ul><li>Indicator / stack light</li><li>HMI readout</li><li>Digital panel display</li></ul></details>
+<details class="part-family" data-family="Structures"><summary><span>Structures</span><small>15</small></summary><ul><li>Machine frame</li><li>Aluminium profile</li><li>Steel frame</li><li>Mounting plate</li><li>L-bracket</li><li>Support stand</li><li>Machine enclosure</li><li>Guard cover</li><li>Access door</li><li>Hinge</li><li>Fastener</li><li>Bolt</li><li>Nut</li><li>Washer</li><li>Screw</li></ul></details>
+<details class="part-family" data-family="Motion paths"><summary><span>Motion paths</span><small>1</small></summary><ul><li>Motion path carriage</li></ul></details></div>
+  <p class="station-note">The station library is separate from the electronic components in Circuit Lab and the numbered-port parts in Pneumatics. Structural parts provide geometry only. Motion, fluid and safety-function blocks are educational models, not equipment sizing or safety validation.</p>
+</section>
   <section id="screenshots" class="gallery-band" aria-labelledby="gallery-heading">
-    <div class="gallery-heading"><div><span class="gallery-kicker">Workspace gallery</span><h2 id="gallery-heading">Simulations in action.</h2></div><p>Choose a screenshot to see the full workspace.</p></div>
+    <div class="gallery-heading"><div><span class="gallery-kicker">Workspace gallery</span><h2 id="gallery-heading">Simulations in action.</h2></div><p>Open a capture at full size. The station image is from 1.8.0. Earlier circuit and PLC captures illustrate what you can build; no sample projects are installed.</p></div>
     <div class="gallery-grid"><figure class="gallery-card">
-      <a class="gallery-picture" href="images/conveyor-sorting-demo.jpg" data-gallery-image data-title="Conveyor sorter" data-caption="Photo-eyes identify boxes, and a ladder-controlled pusher sends large boxes to a separate bin." aria-label="Enlarge: Conveyor sorter" target="_blank" rel="noopener">
-        <img src="images/conveyor-sorting-demo.jpg" width="1440" height="860" loading="lazy" decoding="async" alt="Top-down conveyor with a pusher, photo-eyes, and separate counts for the small and large bins."><span class="gallery-zoom" aria-hidden="true">↗</span>
-      </a>
-      <figcaption><span class="gallery-kicker">01 / Machine simulation</span><h3>Conveyor sorter</h3><p>Photo-eyes identify boxes, and a ladder-controlled pusher sends large boxes to a separate bin.</p></figcaption>
-    </figure>
+<a class="gallery-picture" href="images/station-plan-1-8.jpg" data-gallery-image data-title="Machines · blank plan view" data-caption="The station has no placed parts. Select a sensor from the component library, then click the floor to position it." aria-label="Enlarge the Machines plan view" target="_blank" rel="noopener"><img src="images/station-plan-1-8.jpg" width="1440" height="860" loading="lazy" decoding="async" alt="Blank Machines floor and the Sensor library in Automate Lab 1.8.0"><span class="gallery-zoom" aria-hidden="true">↗</span></a>
+<figcaption><span class="gallery-kicker">01 / Machines · v1.8.0</span><h3>Your station starts here</h3><p>Choose a sensor, place it on the floor and connect it to your own machine. The same part appears in 3D Cell.</p></figcaption></figure>
 <figure class="gallery-card">
       <a class="gallery-picture" href="images/timer-555-demo.jpg" data-gallery-image data-title="555 timer and LED" data-caption="An astable 555 drives an LED. The component table shows the timing capacitor voltage and branch currents." aria-label="Enlarge: 555 timer and LED" target="_blank" rel="noopener">
         <img src="images/timer-555-demo.jpg" width="1440" height="860" loading="lazy" decoding="async" alt="A 555 timer circuit with a lit red LED, a timing capacitor, and live component readings."><span class="gallery-zoom" aria-hidden="true">↗</span>
@@ -151,23 +184,24 @@
 </section><section id="quick-start" class="field-section"><div class="wrap field-grid">
   <div><div class="section-mark"><span>02</span><i></i>Field exercise</div><h2>Try a voltage divider.</h2>
   <p class="intro-text">What happens to the output when R2 changes? Adjust the ideal circuit here, then compare it with the measured result in Circuit Lab.</p>
-  <ul class="task-list"><li><span>01</span><div>In Automate Lab, open Circuit Lab → Voltage divider and meters.</div></li><li><span>02</span><div>Choose Studies → DC voltage / current / power and run the study.</div></li><li><span>03</span><div>Try Load fault comparison on R2. The original schematic stays unchanged.</div></li></ul>
+  <ul class="task-list"><li><span>01</span><div>In the empty Circuit Lab, place a DC supply, ground and two resistors in series. Set R1 to 10 kΩ and R2 to the value shown here.</div></li><li><span>02</span><div>Set the supply voltage, connect a voltmeter across R2 and run the circuit. Compare its reading with the ideal output here.</div></li><li><span>03</span><div>Try Load fault comparison on R2. The original schematic stays unchanged.</div></li></ul>
   </div><div class="divider-card">
   <div class="panel-head"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg>Voltage divider</span><small>DC / 01</small></div>
   <div class="divider-display"><svg viewBox="0 0 240 128" role="img" aria-label="Two resistors in series with output measured across R2"><g stroke="#82b8a9" stroke-width="2.5" fill="none"><path d="M21 65V35h25m42 0h53v11m0 31v23H21V75M9 65h24M14 75h14M141 35h69"/><path d="M46 35l4-8 6 16 6-16 6 16 6-16 6 16 8-8M141 46l-8 3 16 5-16 5 16 5-16 5 16 5-8 3"/><path d="M137 105h9m-7 5h5"/></g><circle cx="141" cy="35" r="4.5" fill="#d7f26a"/><circle cx="210" cy="35" r="4" fill="#d7f26a"/><g font-family="monospace" font-size="12" fill="#c9dfd8"><text x="52" y="18">R1 · 10 kΩ</text><text x="162" y="69">R2</text><text x="8" y="23">Vin</text><text x="187" y="24">Vout</text></g></svg>
   <div><small>IDEAL OUTPUT</small><output id="divider-v" for="supply r2">3.837 V</output><span>Unloaded · no meter</span></div></div>
   <div class="range-set"><label for="supply">Supply voltage<b id="supply-val">12 V</b></label><input id="supply" disabled type="range" min="1" max="24" step="0.5" value="12" aria-label="Supply voltage"></div>
   <div class="range-set"><label for="r2">Load resistance R2<b id="r2-val">4.7 kΩ</b></label><input id="r2" disabled type="range" min="0.1" max="20" step="0.1" value="4.7" aria-label="Load resistance R2"></div>
-  <div class="divider-foot"><span>App example: 3.836 V with a 10 MΩ meter.</span><button type="button" id="divider-reset" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 1 1-1 8M4 3v5h5"/></svg>Reset</button></div>
+  <div class="divider-foot"><span>A real or simulated meter loads the divider slightly.</span><button type="button" id="divider-reset" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 1 1-1 8M4 3v5h5"/></svg>Reset</button></div>
   <noscript><p>Enable JavaScript to adjust the example.</p></noscript></div>
-</div></section><section class="wrap section release-grid" id="release"><div><div class="section-mark"><span>03</span><i></i>Release notes</div><h2>Automate Lab <em>1.6.0</em></h2><p class="intro-text">Study a fault without changing your schematic. Watch the response, compare the measurements and save the results.</p><a class="text-action" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.6.0">View GitHub release<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
-  <div class="release-list"><details class="release-detail"><summary><span>Circuit Lab &amp; engineering studies</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Inspect node voltages and signed power. Run DC, AC, transient and tolerance studies, and compare healthy, open and shorted loads.</p></details>
-  <details class="release-detail"><summary><span>Converters, logic &amp; protection</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Explore PWM buck/boost stages, flip-flops, counters, and a separate wye/delta feeder worksheet. Protection timings are training estimates, not manufacturer ratings.</p></details>
-  <details class="release-detail"><summary><span>Machines, Field Lab &amp; Trace</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Run a weigh-batch mixer or a box sorter from ladder logic. Field Lab includes 120 device profiles, and Test Bench &amp; Trace lets you inspect PLC responses scan by scan.</p></details>
-  <details class="release-detail"><summary><span>Save only what you need</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Save selected ladder, 3D Cell, Fluid and Circuit Lab sections together or separately. Export study results as CSV, JSON or an HTML report.</p></details> </div></section><section class="community" id="reviews"><div class="wrap section">
+</div></section><section class="wrap section release-grid" id="release"><div><div class="section-mark"><span>03</span><i></i>Release notes</div><h2>Automate Lab <em>1.8.0</em></h2><p class="intro-text">Build the machine yourself. Version 1.8.0 adds a shared plan and 3D station editor and keeps new workspaces empty until you place a part.</p><a class="text-action" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.8.0">View GitHub release<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <div class="release-list"><details class="release-detail"><summary><span>Machine design and motion</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Place, move, rotate, duplicate or delete equipment. Link shafts, add fixed, revolute or slider joints, and set motion-path waypoints. Machines and 3D Cell share one station and one clock. Pause to scrub its motion history.</p></details>
+<details class="release-detail"><summary><span>Pneumatics and hydraulics</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>In Pneumatics, connect numbered ports, set pressure and flow, and observe cylinder travel. Valves work manually or from PLC signals; reed switches report the end positions. The station library also includes functional hydraulic pumps, valves and cylinders.</p></details>
+<details class="release-detail"><summary><span>PLC programming and commissioning</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Write ladder, structured text, function block diagrams or sequential function charts. Rename tags, map virtual I/O and follow the scan in Watch, Trace or Test Bench. Use Panel Wiring and Field Lab to test your signals.</p></details>
+<details class="release-detail"><summary><span>Circuit Lab and instruments</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Wire an electronic circuit, adjust component values, measure voltage and current, and view waveforms or a Bode plot. DC, transient, tolerance and fault-comparison studies are available. Power and protection studies are training estimates.</p></details>
+<details class="release-detail"><summary><span>Save the whole design or just the sections you choose</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p>Export a complete project, or save supported sections separately or together, including ladder, a station design, a Fluid drawing or a circuit. The station section contains both of its views. Opening the app does not auto-load a saved project.</p></details></div></section><section class="community" id="reviews"><div class="wrap section">
   <div class="section-mark"><span>04</span><i></i>Community</div><div class="section-intro"><h2>From the workbench.</h2><p>Used Automate Lab in a lab or a class? Share what worked and what you would change.</p></div>
-  <div class="metrics"><div><small>Installer downloads</small><strong id="dl-total">3</strong><span>Across available public releases</span></div>
-  <div><small>Latest release downloads</small><strong id="dl-current">1</strong><span>Automate Lab v1.6.0</span></div>
+  <div class="metrics"><div><small>Installer downloads</small><strong id="dl-total">5</strong><span>Across available public releases</span></div>
+  <div><small>Latest release downloads</small><strong id="dl-current">0</strong><span>Automate Lab v1.8.0</span></div>
   <div><small>Community rating</small><strong id="review-mean">—</strong><span id="review-amount">Approved reviews</span></div></div>
   <p id="dl-status" class="source-note" role="status">Source: GitHub installer downloads, not unique users. Last checked: 2026-12-22.</p>
   <div class="feedback-grid"><div class="feedback-feed"><div class="panel-head"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 3 5 3 2 4v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 1Zm0 0v15"/></svg>Reviews &amp; comments</span><span class="feedback-state">Moderated</span></div><div id="review-feed" aria-live="polite"><p>Checking for approved reviews…</p></div><noscript><p>Enable JavaScript to load public feedback, or <a href="https://github.com/jeewarangamaleesha5-png/automate-lab/issues">view feedback on GitHub</a>.</p></noscript></div>
@@ -182,8 +216,8 @@
   <ol class="install-steps"><li><span class="step-num">01</span><div><h3>Back up before upgrading</h3><p>Choose File → Export project, then close Automate Lab.</p></div></li>
   <li><span class="step-num">02</span><div><h3>Verify and install</h3><p>Download the installer from this page. It is unsigned. Compare the SHA-256 checksum before opening it, then review the licence.</p></div></li>
   <li><span class="step-num">03</span><div><h3>Open your workspace</h3><p>Launch Automate Lab from Start. A blank project opens in STOP. Use File → Projects to reopen saved work.</p></div></li></ol></div>
-  <aside class="install-panel"><small class="eyebrow on-dark"><span class="status-dot"></span>Windows release</small><h3>Automate Lab <em>1.6.0</em></h3><p class="micro">WINDOWS x64 · 122.1 MB</p><a class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download installer</a>
-  <div class="hash-area"><div><span>SHA-256</span><button id="copy-hash" type="button" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span id="copy-label">Copy</span></button></div><code id="sha-value">752938AA04A838E60FCE15AB60CC2AFC707950A6DDF6797C0F7394E2A368353A</code></div>
+  <aside class="install-panel"><small class="eyebrow on-dark"><span class="status-dot"></span>Windows release</small><h3>Automate Lab <em>1.8.0</em></h3><p class="micro">WINDOWS x64 · 122.1 MB</p><a class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.8.0/Automate-Lab-Setup-1.8.0.exe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Download installer</a>
+  <div class="hash-area"><div><span>SHA-256</span><button id="copy-hash" type="button" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span id="copy-label">Copy</span></button></div><code id="sha-value">3B2EF01AC9BED6D5CA1C1EB0D4B0E9F27F3144208E018BAA2D9AA274D9E999A2</code></div>
   <div class="guide-links"><span>PLC guides · v1.4.3 (PDF)</span><a href="Automate-Lab-User-Guide.pdf" target="_blank" rel="noopener">English <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></aside>
 </section></main>
 <footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top"><img src="images/icon.png" width="30" height="30" alt=""><b>Automate<span>Lab</span></b></a><div><a href="https://maleesha.site/" rel="author noopener">Portfolio</a><a href="https://www.linkedin.com/in/maleesha-jeewaranga-b86450418/" rel="noopener">LinkedIn</a><a href="https://github.com/jeewarangamaleesha5-png/automate-lab" rel="noopener">GitHub</a><a href="LICENSE.txt">Licence</a></div></div>
@@ -193,4 +227,4 @@
   <div class="gallery-stage"><img id="gallery-full" alt=""></div>
   <div class="gallery-bottom"><div><small id="gallery-counter"></small><h3 id="gallery-title"></h3><p id="gallery-description"></p></div><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="Previous screenshot">←</button><button type="button" id="gallery-next" aria-label="Next screenshot">→</button><a id="gallery-original" target="_blank" rel="noopener">Original size ↗</a></div></div>
 </dialog>
-<script src="assets/community.js?v=4c8179c844" defer></script></body></html>
+<script src="assets/community.js?v=4acf405237" defer></script></body></html>

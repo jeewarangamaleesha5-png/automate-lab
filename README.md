@@ -18,9 +18,11 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-Automate Lab 1.4.3 for Windows 10/11 (64-bit): https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.4.3/Automate-Lab-Setup-1.4.3.exe
+[Automate Lab 1.8.0 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.8.0/Automate-Lab-Setup-1.8.0.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.8.0)
 
-SHA-256: `53F197103EBB72C82A63188BE937BB17DF7CBE1F6997FF24E66DECF69951EF70`
+SHA-256: `3B2EF01AC9BED6D5CA1C1EB0D4B0E9F27F3144208E018BAA2D9AA274D9E999A2`
+
+New projects open empty and stopped. Build a station in Machines or 3D Cell, choose from [121 components across 13 categories](https://malex.maleesha.site/#parts-library), then run it manually or map virtual PLC I/O. Both views share one design and one simulation clock. The app also includes PLC language editors, Circuit Lab, numbered-port pneumatics, Panel Wiring, Field Lab and Test Bench. No sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
 
 ## Website feedback and download statistics
 
