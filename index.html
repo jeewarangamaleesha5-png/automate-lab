@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#081424">
-<meta name="color-scheme" content="dark">
-<title>Automate Lab · Maleesha Jeewaranga Mihisara De Silva</title>
+<meta name="theme-color" content="#102a2f">
+<meta name="color-scheme" content="light dark">
+<title>Automate Lab · PLC &amp; Circuit Simulation Workbench</title>
 <meta name="description" content="Automate Lab 1.6.0 for Windows: draw electronic circuits, study faults and waveforms, and test PLC ladder logic on simulated machines. Works offline.">
 <meta name="author" content="Maleesha Jeewaranga Mihisara De Silva">
 <meta property="og:title" content="Automate Lab">
@@ -71,183 +71,100 @@
 </script>
 <link rel="canonical" href="https://malex.maleesha.site/">
 <link rel="icon" href="images/favicon.png">
-<style>
-  :root {
-    --bg:#081424; --bg2:#0b1b30; --panel:#0f2440; --panel2:#132c4d; --line:#1e3d63;
-    --ink:#e8f0fa; --muted:#9bb1c9; --cyan:#35c3ea; --blue:#3b8cf0; --amber:#f0b45a;
-  }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; font:16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--ink);
-    background:var(--bg); background-image:radial-gradient(1100px 520px at 78% -8%, #14407a55, transparent 70%); background-repeat:no-repeat; }
-  a { color:var(--cyan); }
-  .wrap { max-width:1100px; margin:0 auto; padding:0 22px; }
-  header { border-bottom:1px solid var(--line); }
-  nav { display:flex; align-items:center; gap:12px; height:64px; }
-  nav img { width:34px; height:34px; border-radius:8px; }
-  nav b { font-size:18px; letter-spacing:-.2px; }
-  nav .spacer { flex:1; }
-  nav a { color:var(--muted); text-decoration:none; font-size:14px; padding:6px 4px; }
-  nav a:hover { color:var(--ink); }
-  .hero { padding:56px 0 64px; display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:center; }
-  .hero h1 { font-size:46px; line-height:1.08; margin:0 0 14px; letter-spacing:-1px; }
-  .hero h1 span { color:var(--cyan); }
-  .hero p { color:var(--muted); font-size:18px; margin:0 0 26px; }
-  .hero img { width:100%; border-radius:10px; border:1px solid var(--line); box-shadow:0 24px 60px #000a; }
-  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .button { display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:8px; font-weight:600; text-decoration:none; font-size:16px; border:0; cursor:pointer; }
-  .primary { background:linear-gradient(90deg,var(--cyan),var(--blue)); color:#04121f; box-shadow:0 8px 26px #2f86ee55; }
-  .primary:hover { filter:brightness(1.08); }
-  .primary[aria-disabled="true"] { background:#3a4f68; color:#c5d3e3; box-shadow:none; cursor:not-allowed; }
-  .secondary { color:var(--ink); border:1px solid #33557f; background:#0f244066; }
-  .secondary:hover { border-color:var(--cyan); }
-  .meta { margin-top:14px; font-size:13px; color:var(--muted); }
-  section { padding:56px 0 8px; }
-  h2 { font-size:30px; margin:0 0 8px; letter-spacing:-.4px; }
-  .lead { color:var(--muted); margin:0 0 26px; }
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px; }
-  .card h3 { margin:0 0 6px; font-size:17px; color:#f3f8ff; }
-  .card p { margin:0; color:var(--muted); font-size:14.5px; }
-  .shots { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  figure img { width:100%; display:block; }
-  figcaption { padding:10px 14px; font-size:14px; color:var(--muted); }
-  ol.steps { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 20px 20px 44px; margin:0; }
-  ol.steps li { margin:6px 0; }
-  code { font:13px Consolas, monospace; background:var(--bg2); border:1px solid var(--line); border-radius:4px; padding:2px 6px; word-break:break-all; color:#cfe6ff; }
-  .notice { background:#2a210f; border:1px solid #5d4718; border-left:4px solid var(--amber); border-radius:8px; padding:14px 18px; font-size:14.5px; margin-top:18px; color:#f3e3c4; }
-  .info { background:var(--panel2); border-color:var(--line); border-left-color:var(--cyan); color:var(--ink); }
-  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:15px; }
-  td { padding:11px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
-  tr:last-child td { border-bottom:0; }
-  td:first-child { color:var(--muted); width:34%; }
-  footer { margin-top:64px; background:#050d18; border-top:1px solid var(--line); color:var(--muted); padding:28px 0; font-size:14px; }
-  footer b { color:var(--ink); }
-  @media (max-width:860px) {
-    .hero { grid-template-columns:1fr; padding:34px 0 44px; }
-    .hero h1 { font-size:36px; }
-    .grid, .shots { grid-template-columns:1fr; }
-    nav a.hide { display:none; }
-  }
-  #quick-start details { margin:16px 0 0; padding:12px 16px; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
-  #quick-start summary { color:var(--ink); cursor:pointer; }
-  #quick-start details p { color:var(--muted); }
-  :target { scroll-margin-top:1rem; }
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <nav>
-      <img src="images/icon.png" alt="">
-      <b>Automate Lab</b>
-      <span class="spacer"></span>
-      <a class="hide" href="#release">What’s new</a>
-      <a class="hide" href="#features">Features</a>
-      <a class="hide" href="#install">Install</a>
-      <a href="https://maleesha.site/" rel="noopener">Portfolio</a>
-    </nav>
-    <div class="hero">
-      <div>
-        <h1>Build the circuit. <span>Test the control logic.</span></h1>
-        <p>Draw a circuit and measure its response. Then write ladder logic, wire a virtual panel or commission a simulated machine. All in one offline Windows workbench.</p>
-        <div class="actions">
-          <a id="download" class="button primary" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe" rel="noopener">Download v1.6.0 for Windows</a>
-          <a class="button secondary" href="#quick-start">Try Circuit Lab</a>
-        </div>
-        <div class="meta" id="download-meta">Version 1.6.0 · Windows 10 / 11 (64-bit) · Installer · 122.1 MB</div>
-      </div>
-      <img src="images/circuit-lab-bode-1-6.jpg" width="1440" height="860" style="height:auto" alt="Circuit Lab showing an RC low-pass filter and its measured Bode plot">
-    </div>
+<link rel="stylesheet" href="assets/workbench.css">
+<script src="assets/workbench.js" defer></script>
+</head><body>
+<a class="skip" href="#main"><span lang="en" data-l="en">Skip to content</span><span lang="si" data-l="si">අන්තර්ගතයට යන්න</span></a>
+<header class="masthead" id="top"><div class="wrap nav-inner">
+  <a class="brand" href="#top" aria-label="Automate Lab"><img src="images/icon.png" alt="" width="34" height="34"><b>Automate<span>Lab</span></b></a>
+  <nav id="site-nav" aria-label="Main navigation">
+    <a href="#features"><span lang="en" data-l="en">Workspaces</span><span lang="si" data-l="si">වැඩබිම්</span></a><a href="#quick-start"><span lang="en" data-l="en">Try a circuit</span><span lang="si" data-l="si">අත්හදා බලන්න</span></a><a href="#release"><span lang="en" data-l="en">Release notes</span><span lang="si" data-l="si">නව පහසුකම්</span></a><a href="#install"><span lang="en" data-l="en">Install</span><span lang="si" data-l="si">Install කරන්න</span></a>
+    <a href="#reviews"><span lang="en" data-l="en">Reviews</span><span lang="si" data-l="si">අදහස්</span></a>
+  </nav>
+  <div class="head-actions"><button type="button" class="lang-switch js-only" id="language" aria-label="සිංහලෙන් බලන්න" aria-pressed="false"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h12M9 2v3m3 0c0 5-4 10-9 13M5 9c2 4 5 6 8 7m0 5 4-11 4 11m-7-3h6"/></svg><span id="language-target">සිංහල</span></button>
+  <button class="mobile-menu js-only" id="menu-button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-grid">
+  <div class="hero-copy"><p class="eyebrow on-dark"><span class="status-dot"></span><span lang="en" data-l="en">Offline simulation workbench</span><span lang="si" data-l="si">Offline simulation වැඩබිම</span></p>
+  <h1 id="hero-title"><span lang="en" data-l="en">From circuit<br><em>to control.</em></span><span lang="si" data-l="si">පරිපථයෙන්<br><em>පාලනයට.</em></span></h1>
+  <p class="hero-lede"><span lang="en" data-l="en">Draw electronic circuits, write PLC logic and watch it run on a virtual machine. One offline workbench for Windows.</span><span lang="si" data-l="si">Electronic circuits අඳින්න, PLC logic ලියන්න, ඒ logic එකෙන් virtual machine එකක් දුවන හැටි බලන්න. Windows සඳහා එකම offline වැඩබිමක්.</span></p>
+  <div class="hero-actions"><a id="download" class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span lang="en" data-l="en">Download for Windows</span><span lang="si" data-l="si">Windows සඳහා download</span></a><a class="hero-second" href="#quick-start"><span lang="en" data-l="en">Try a circuit</span><span lang="si" data-l="si">පරිපථයක් අත්හදා බලන්න</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  <div id="download-meta" class="micro hero-meta">v1.6.0<i></i>WINDOWS 10 / 11 · x64<i></i>122.1 MB</div></div>
+  <div class="viewer" id="workbench-preview"><div class="viewer-top"><span class="corner-icon" aria-hidden="true">⌗</span><span><span lang="en" data-l="en">Workspace viewer</span><span lang="si" data-l="si">වැඩබිම් දර්ශකය</span></span><span class="viewer-count" id="frame-num">01 / 04</span></div>
+  <div id="screen-panel" role="tabpanel" aria-labelledby="tab-circuit"><a class="capture" id="screen-link" href="images/circuit-lab-bode-1-6.jpg" target="_blank" rel="noopener" aria-label="Open full-size screenshot">
+  <img id="workspace-image" src="images/circuit-lab-bode-1-6.jpg" width="1440" height="860" fetchpriority="high" alt="An RC filter with its Bode plot"><span class="expand-image"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></span></a>
+  <div class="viewer-caption"><span class="capture-light"></span><span id="screen-caption">Circuit Lab / Frequency response</span></div></div>
+  <div class="workspace-tabs" role="tablist" aria-label="Workspace screenshot"><button type="button" id="tab-circuit" role="tab" aria-controls="screen-panel" aria-selected="true" tabindex="0" data-mode="circuit" data-src="images/circuit-lab-bode-1-6.jpg" data-caption-en="Circuit Lab / Frequency response" data-caption-si="Circuit Lab / සංඛ්‍යාත ප්‍රතිචාරය" data-alt-en="An RC filter with its Bode plot" data-alt-si="RC filter එක සහ Bode ප්‍රස්තාරය"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg><span lang="en" data-l="en">Circuits</span><span lang="si" data-l="si">පරිපථ</span></button>
+<button type="button" id="tab-ladder" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="ladder" data-src="images/1-ladder.jpg" data-caption-en="PLC editor / Live ladder logic" data-caption-si="PLC editor / සජීවී ladder logic" data-alt-en="PLC ladder networks with live I/O" data-alt-si="PLC ladder networks සහ සජීවී I/O"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18M21 3v18M3 8h5m0-3v6m4-6v6m0-3h9M3 16h7m5 0h6m-9-3c-2 2-2 4 0 6m2-6c2 2 2 4 0 6"/></svg><span lang="en" data-l="en">Ladder</span><span lang="si" data-l="si">Ladder</span></button>
+<button type="button" id="tab-machines" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="machines" data-src="images/machines-batch-mixer.jpg" data-caption-en="Machines / Batch mixer by weight" data-caption-si="Machines / බර අනුව මිශ්‍ර කිරීම" data-alt-en="A batch mixer, PLC valves and load-cell reading" data-alt-si="Batch mixer එක, PLC valves සහ බර මැනීම"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 21h16M5 15l2-6 4 1 4-6 3 2-4 7-4-1-2 4"/><circle cx="16" cy="4" r="2"/></svg><span lang="en" data-l="en">Machines</span><span lang="si" data-l="si">යන්ත්‍ර</span></button>
+<button type="button" id="tab-cell" role="tab" aria-controls="screen-panel" aria-selected="false" tabindex="-1" data-mode="cell" data-src="images/3-plant.jpg" data-caption-en="3D Cell / Sorting station" data-caption-si="3D Cell / වර්ග කිරීමේ ස්ථානය" data-alt-en="A conveyor, light curtain and pick-and-place gantry" data-alt-si="Conveyor එක, light curtain සහ pick-and-place gantry එක"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7 5l9 5"/></svg><span lang="en" data-l="en">3D Cell</span><span lang="si" data-l="si">3D Cell</span></button></div>
+  <noscript><p class="no-js-tour">Screenshots: <a href="images/circuit-lab-bode-1-6.jpg">Circuits</a> · <a href="images/1-ladder.jpg">Ladder</a> · <a href="images/machines-batch-mixer.jpg">Machines</a> · <a href="images/3-plant.jpg">3D Cell</a></p></noscript>
   </div>
-</header>
-
-<main class="wrap">
-  <section id="release">
-    <h2>What’s new in Automate Lab 1.6.0</h2>
-    <p class="lead">Circuit Lab now connects the schematic, its measurements and a set of repeatable engineering studies. Use Studies to test a separate copy without changing your drawing.</p>
-    <div class="grid">
-      <div class="card"><h3>Know what is connected</h3><p>Draw snapped wires, mark a crossing with Junction and inspect the connected pins in Nets. Components shows voltage, current and signed power: positive for power absorbed, negative for power supplied.</p></div>
-      <div class="card"><h3>Compare healthy and faulted loads</h3><p>Try an open load, a finite-resistance short across it, or a first-pin-to-ground fault. Read the healthy and faulted voltage, current and power side by side.</p></div>
-      <div class="card"><h3>Measure time and frequency response</h3><p>Compare traces on a shared time axis, capture transients and plot Bode magnitude and phase. Choose Backward Euler, Trapezoidal or Gear-2 integration.</p></div>
-      <div class="card"><h3>Test power converters and logic ICs</h3><p>Change PWM duty in the buck and boost examples, or clock D, JK and T flip-flops, a 4017 counter and a 74HC595 shift register. Component reference explains each model’s pins and limits.</p></div>
-      <div class="card"><h3>Study a three-phase feeder</h3><p>Explore wye and delta connections, unbalanced loads, open phases and earth faults in a separate RMS worksheet. Trip times are educational estimates, not manufacturer protection ratings.</p></div>
-      <div class="card"><h3>Keep the results</h3><p>Export study tables as CSV or JSON, or save an HTML lab report. Save selected project parts together or separately, including ladder, 3D Cell, Fluid and Circuit Lab designs.</p></div>
-    </div>
-  </section>
-  <section id="quick-start">
-    <h2>Try a voltage divider</h2>
-    <ol class="steps">
-      <li>Open <b>Circuit Lab</b> and choose <b>Voltage divider and meters</b> from Examples.</li>
-      <li>Go to <b>Studies → DC voltage / current / power → Run study</b>. Across R2, the example gives about <b>3.836 V</b> from a 12 V supply.</li>
-      <li>Choose <b>Load fault comparison</b>, select <b>R2</b> and try <b>Short across load</b>. Compare the two columns; your schematic stays intact.</li>
-    </ol>
-    <details lang="si"><summary>සිංහලෙන්: පළමු circuit එක පරීක්ෂා කරන්න</summary>
-      <p><b>Circuit Lab</b> විවෘත කර <b>Voltage divider and meters</b> උදාහරණය තෝරන්න. <b>Studies → DC voltage / current / power → Run study</b> යටතේ R2 හරහා වෝල්ටීයතාව බලන්න. පසුව <b>Load fault comparison</b> තුළ R2 තෝරා <b>Short across load</b> පරීක්ෂා කරන්න. මුල් circuit එක වෙනස් නොකර ප්‍රතිඵල දෙක සසඳන්න පුළුවන්.</p>
-    </details>
-  </section>
-  <section id="features">
-    <h2>Features</h2>
-    <p class="lead">Built for students, technicians and automation engineers who want to practise without hardware.</p>
-    <div class="grid">
-      <div class="card"><h3>IEC-style programming</h3><p>Ladder, Structured Text, FBD and SFC with live monitoring, timers, counters and diagnostics.</p></div>
-      <div class="card"><h3>Panel wiring</h3><p>Start from a blank panel or the demo, add and delete devices, wire DC and AC terminals, probe voltages and find short circuits.</p></div>
-      <div class="card"><h3>3D virtual commissioning</h3><p>Conveyor, light curtain and pick-and-place gantry driven by your PLC program.</p></div>
-      <div class="card"><h3>Field Lab</h3><p>120 device profiles: sensors, VFDs, servos, analysers, meters and timer relays with fault injection.</p></div>
-      <div class="card"><h3>Test Bench &amp; Trace</h3><p>Automated logic tests and scan-accurate trigger capture with CSV export.</p></div>
-      <div class="card"><h3>Hardware profiles</h3><p>Configurable racks with digital and analog I/O cards and channel mapping.</p></div>
-      <div class="card"><h3>Ladder-driven machines</h3><p>Use three photo-eyes and a pusher to sort boxes, or run fill, mix and discharge stages on a weigh-batch mixer with an analog load cell.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Screenshots</h2>
-    <p class="lead">Circuit Lab, the ladder-driven machines and the PLC workspaces in action.</p>
-    <div class="shots">
-      <figure><a href="images/circuit-lab-bode-1-6.jpg"><img loading="lazy" width="1440" height="860" style="height:auto" src="images/circuit-lab-bode-1-6.jpg" alt="RC filter schematic with its Bode frequency response"></a><figcaption>Circuit Lab: RC low-pass filter and Bode plot</figcaption></figure>
-      <figure><a href="images/machines-batch-mixer.jpg"><img loading="lazy" width="1440" height="860" style="height:auto" src="images/machines-batch-mixer.jpg" alt="Animated batching hopper with weight readout and mapped PLC valves"></a><figcaption>Machines: ladder-controlled weigh-batch mixer</figcaption></figure>
-      <figure><img loading="lazy" src="images/6-blank-build.jpg" alt="Panel with ammeter, overload relay and contactor"><figcaption>Blank panel with ammeter, overload relay and contactor</figcaption></figure>
-      <figure><img loading="lazy" src="images/8-rename.jpg" alt="Rename or connect a contact by address"><figcaption>F2: rename or connect I0.1 / Q0.2</figcaption></figure>
-      <figure><img loading="lazy" src="images/7-xref.jpg" alt="Cross reference dialog"><figcaption>Cross reference with read, write and terminal filters</figcaption></figure>
-      <figure><img loading="lazy" src="images/3-plant.jpg" alt="3D sorting cell"><figcaption>3D sorting cell</figcaption></figure>
-      <figure><img loading="lazy" src="images/4-fieldlab.jpg" alt="Field Lab"><figcaption>Field Lab drive demo</figcaption></figure>
-      <figure><img loading="lazy" src="images/5-tests.jpg" alt="Test bench"><figcaption>Automated logic tests</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="install">
-    <h2>Install</h2>
-    <p class="lead">Windows 10 / 11 · 64-bit. No archive extraction required.</p>
-    <ol class="steps">
-      <li>Upgrading? Back up your work using <b>File → Export project</b>, then close the app.</li>
-      <li><a href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe">Download the Windows installer</a>. The installer is unsigned. Verify its source and checksum before running it.</li>
-      <li>Open <b>Automate-Lab-Setup-1.6.0.exe</b> and review the licence. Choose <b>Install → Finish</b>.</li>
-      <li>Open Automate Lab from the Start menu. Choose <b>File → Projects</b> to reopen work or <b>File → New project</b> to try a sample.</li>
-    </ol>
-    <div class="notice info"><b>Installer SHA-256</b><br><code>752938AA04A838E60FCE15AB60CC2AFC707950A6DDF6797C0F7394E2A368353A</code></div>
-  </section>
-
-  <section>
-    <h2>Details</h2>
-    <table>
-      <tr><td>Version</td><td>1.6.0</td></tr>
-      <tr><td>Platform</td><td>Windows 10 / 11, 64-bit · works offline</td></tr>
-      <tr><td>Download</td><td>Windows installer · 122.1 MB · unsigned. Guides available separately below.</td></tr>
-      <tr><td>Learning guides</td><td><a href="#quick-start">Circuit Lab quick start (1.6.0)</a><br>PLC basics, v1.4.3: <a href="Automate-Lab-User-Guide.pdf" target="_blank" rel="noopener">English (PDF)</a> · <a href="Automate-Lab-User-Guide-Sinhala.pdf" target="_blank" rel="noopener">Sinhala edition (PDF)</a></td></tr>
-      <tr><td>Developer</td><td><a href="https://maleesha.site/" rel="author noopener">Maleesha Jeewaranga Mihisara De Silva</a> · <a href="https://www.linkedin.com/in/maleesha-jeewaranga-b86450418/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/jeewarangamaleesha5-png" target="_blank" rel="noopener">GitHub</a></td></tr>
-      <tr><td>Licence</td><td>Proprietary · free to install for personal and educational use · <a href="LICENSE.txt" target="_blank" rel="noopener">read the licence</a></td></tr>
-    </table>
-    <div class="notice">Simulation and training software only. It is not a safety system and must not be used to control or validate real machinery. Vendor names are used for reference only; this software is not affiliated with those companies.</div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <b>Automate Lab</b> · Copyright © 2026 Maleesha Jeewaranga Mihisara De Silva. All rights reserved.<br>
-    Redistribution or sale without written permission is prohibited.
-  </div>
-</footer>
-
-</body>
-</html>
+</div><div class="hero-stripe"><div class="wrap stripe-inner"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg><span lang="en" data-l="en">Windows desktop</span><span lang="si" data-l="si">Windows desktop</span></span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z"/><path d="m8 12 3 3 5-6"/></svg><span lang="en" data-l="en">Works offline</span><span lang="si" data-l="si">අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි</span></span><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 3 5 3 2 4v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 1Zm0 0v15"/></svg><span lang="en" data-l="en">Free for personal &amp; educational use</span><span lang="si" data-l="si">පෞද්ගලික හා අධ්‍යාපනික භාවිතයට නොමිලේ</span></span></div></div></section>
+<section class="wrap section" id="features"><div class="section-mark"><span>01</span><i></i><span lang="en" data-l="en">Inside the workbench</span><span lang="si" data-l="si">වැඩබිම තුළ</span></div>
+  <div class="section-intro"><h2><span lang="en" data-l="en">Three ways to build.</span><span lang="si" data-l="si">නිර්මාණයට මාර්ග තුනක්.</span></h2><p><span lang="en" data-l="en">Pick the workspace that fits the question you want to test.</span><span lang="si" data-l="si">ඔයාට පරීක්ෂා කරන්න ඕන දේට ගැළපෙන වැඩබිම තෝරන්න.</span></p></div>
+  <div class="bench-grid"><article class="bench-card" data-accent="circuit">
+      <div class="card-key"><span class="icon-square"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg></span><span class="index">BENCH / 01</span></div>
+      <div class="card-tag">ANALOG / DIGITAL</div><h3><span lang="en" data-l="en">Circuit analysis</span><span lang="si" data-l="si">පරිපථ විශ්ලේෂණය</span></h3>
+      <p><span lang="en" data-l="en">Wire a circuit, probe two nodes and view its transient response or Bode plot. Test an open or short on a copy.</span><span lang="si" data-l="si">පරිපථයක් සම්බන්ධ කර node දෙකක් අතර වෝල්ටීයතාව සහ waveform එක බලන්න. මුල් පරිපථය වෙනස් නොකර open හා short faults පරීක්ෂා කරන්න.</span></p>
+      <a class="text-action" href="images/circuit-lab-bode-1-6.jpg" data-tour="circuit"><span lang="en" data-l="en">View workspace</span><span lang="si" data-l="si">තිරය බලන්න</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </article>
+<article class="bench-card" data-accent="ladder">
+      <div class="card-key"><span class="icon-square"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18M21 3v18M3 8h5m0-3v6m4-6v6m0-3h9M3 16h7m5 0h6m-9-3c-2 2-2 4 0 6m2-6c2 2 2 4 0 6"/></svg></span><span class="index">BENCH / 02</span></div>
+      <div class="card-tag">PLC / I/O</div><h3><span lang="en" data-l="en">PLC programming</span><span lang="si" data-l="si">PLC programming</span></h3>
+      <p><span lang="en" data-l="en">Write ladder, ST, FBD or SFC. Map panel terminals to I/O addresses and watch the signals change during each scan.</span><span lang="si" data-l="si">Ladder, ST, FBD හෝ SFC program එකක් ලියන්න. Panel terminals, I/O addresses වලට සම්බන්ධ කර scan එකේ signals වෙනස් වන ආකාරය බලන්න.</span></p>
+      <a class="text-action" href="images/1-ladder.jpg" data-tour="ladder"><span lang="en" data-l="en">View workspace</span><span lang="si" data-l="si">තිරය බලන්න</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </article>
+<article class="bench-card" data-accent="machines">
+      <div class="card-key"><span class="icon-square"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M4 21h16M5 15l2-6 4 1 4-6 3 2-4 7-4-1-2 4"/><circle cx="16" cy="4" r="2"/></svg></span><span class="index">BENCH / 03</span></div>
+      <div class="card-tag">MOTION / PROCESS</div><h3><span lang="en" data-l="en">Virtual machines</span><span lang="si" data-l="si">යාන්ත්‍රික simulation</span></h3>
+      <p><span lang="en" data-l="en">Sort boxes with photo-eyes and a pusher, or use load-cell feedback to fill, mix and discharge a batch. Your ladder drives the machine.</span><span lang="si" data-l="si">Photo-eye sensors සහ pusher එකකින් පෙට්ටි වර්ග කරන්න. නැත්නම් load cell එකේ බර අනුව batch එකක් මිශ්‍ර කරන්න. යන්ත්‍රය පාලනය කරන්නේ ඔයාගේ ladder program එකයි.</span></p>
+      <a class="text-action" href="images/machines-batch-mixer.jpg" data-tour="machines"><span lang="en" data-l="en">View workspace</span><span lang="si" data-l="si">තිරය බලන්න</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </article></div>
+  <details class="more-shots" id="screenshots"><summary><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg><span lang="en" data-l="en">Explore more screenshots</span><span lang="si" data-l="si">තවත් screenshots බලන්න</span></span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><div class="thumb-grid"><a href="images/6-blank-build.jpg" class="thumb" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="860" src="images/6-blank-build.jpg" alt=""><span><span lang="en" data-l="en">Panel wiring</span><span lang="si" data-l="si">Panel wiring</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+<a href="images/7-xref.jpg" class="thumb" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="860" src="images/7-xref.jpg" alt=""><span><span lang="en" data-l="en">Cross reference</span><span lang="si" data-l="si">Tag භාවිත ස්ථාන</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+<a href="images/8-rename.jpg" class="thumb" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="860" src="images/8-rename.jpg" alt=""><span><span lang="en" data-l="en">Address entry</span><span lang="si" data-l="si">Address ඇතුළත් කිරීම</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+<a href="images/4-fieldlab.jpg" class="thumb" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="860" src="images/4-fieldlab.jpg" alt=""><span><span lang="en" data-l="en">Field Lab</span><span lang="si" data-l="si">Field Lab</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a>
+<a href="images/5-tests.jpg" class="thumb" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="860" src="images/5-tests.jpg" alt=""><span><span lang="en" data-l="en">Test Bench</span><span lang="si" data-l="si">Test Bench</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></a></div></details>
+</section><section id="quick-start" class="field-section"><div class="wrap field-grid">
+  <div><div class="section-mark"><span>02</span><i></i><span lang="en" data-l="en">Field exercise</span><span lang="si" data-l="si">ප්‍රායෝගික අත්හදා බැලීම</span></div><h2><span lang="en" data-l="en">Try a voltage divider.</span><span lang="si" data-l="si">Voltage divider එකක් අත්හදා බලන්න.</span></h2>
+  <p class="intro-text"><span lang="en" data-l="en">What happens to the output when R2 changes? Adjust the ideal circuit here, then compare it with the measured result in Circuit Lab.</span><span lang="si" data-l="si">R2 අගය වෙනස් කළාම output එකට මොකද වෙන්නේ? මෙතැන අගයන් වෙනස් කරලා බලන්න. ඊට පස්සේ Circuit Lab එකේ මැනපු අගය එක්ක සසඳන්න.</span></p>
+  <ul class="task-list"><li><span>01</span><div><span lang="en" data-l="en">In Automate Lab, open Circuit Lab → Voltage divider and meters.</span><span lang="si" data-l="si">Automate Lab එකේ Circuit Lab → Voltage divider and meters විවෘත කරන්න.</span></div></li><li><span>02</span><div><span lang="en" data-l="en">Choose Studies → DC voltage / current / power and run the study.</span><span lang="si" data-l="si">Studies → DC voltage / current / power තෝරලා Run study ඔබන්න.</span></div></li><li><span>03</span><div><span lang="en" data-l="en">Try Load fault comparison on R2. The original schematic stays unchanged.</span><span lang="si" data-l="si">R2 එකට Load fault comparison කරලා බලන්න. මුල් පරිපථය වෙනස් වෙන්නේ නැහැ.</span></div></li></ul>
+  </div><div class="divider-card">
+  <div class="panel-head"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3c2 0 2-7 5-7s3 14 6 14c2 0 2-7 4-7h2"/></svg><span lang="en" data-l="en">Voltage divider</span><span lang="si" data-l="si">Voltage divider</span></span><small>DC / 01</small></div>
+  <div class="divider-display"><svg viewBox="0 0 240 128" role="img" aria-label="Two resistors in series with output measured across R2"><g stroke="#82b8a9" stroke-width="2.5" fill="none"><path d="M21 65V35h25m42 0h53v11m0 31v23H21V75M9 65h24M14 75h14M141 35h69"/><path d="M46 35l4-8 6 16 6-16 6 16 6-16 6 16 8-8M141 46l-8 3 16 5-16 5 16 5-16 5 16 5-8 3"/><path d="M137 105h9m-7 5h5"/></g><circle cx="141" cy="35" r="4.5" fill="#d7f26a"/><circle cx="210" cy="35" r="4" fill="#d7f26a"/><g font-family="monospace" font-size="12" fill="#c9dfd8"><text x="52" y="18">R1 · 10 kΩ</text><text x="162" y="69">R2</text><text x="8" y="23">Vin</text><text x="187" y="24">Vout</text></g></svg>
+  <div><small><span lang="en" data-l="en">IDEAL OUTPUT</span><span lang="si" data-l="si">IDEAL OUTPUT</span></small><output id="divider-v" for="supply r2">3.837 V</output><span><span lang="en" data-l="en">Unloaded · no meter</span><span lang="si" data-l="si">Meter එකක් නැති විට</span></span></div></div>
+  <div class="range-set"><label for="supply"><span lang="en" data-l="en">Supply voltage</span><span lang="si" data-l="si">සැපයුම් වෝල්ටීයතාව</span><b id="supply-val">12 V</b></label><input id="supply" disabled type="range" min="1" max="24" step="0.5" value="12" aria-label="Supply voltage"></div>
+  <div class="range-set"><label for="r2"><span lang="en" data-l="en">Load resistance R2</span><span lang="si" data-l="si">R2 ප්‍රතිරෝධය</span><b id="r2-val">4.7 kΩ</b></label><input id="r2" disabled type="range" min="0.1" max="20" step="0.1" value="4.7" aria-label="Load resistance R2"></div>
+  <div class="divider-foot"><span><span lang="en" data-l="en">App example: 3.836 V with a 10 MΩ meter.</span><span lang="si" data-l="si">App උදාහරණය: 10 MΩ meter එක සමඟ 3.836 V.</span></span><button type="button" id="divider-reset" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a8 8 0 1 1-1 8M4 3v5h5"/></svg><span lang="en" data-l="en">Reset</span><span lang="si" data-l="si">Reset</span></button></div>
+  <noscript><p>Enable JavaScript to adjust the example.</p></noscript></div>
+</div></section><section class="wrap section release-grid" id="release"><div><div class="section-mark"><span>03</span><i></i><span lang="en" data-l="en">Release notes</span><span lang="si" data-l="si">නව පහසුකම්</span></div><h2>Automate Lab <em>1.6.0</em></h2><p class="intro-text"><span lang="en" data-l="en">Study a fault without changing your schematic. Watch the response, compare the measurements and save the results.</span><span lang="si" data-l="si">මුල් පරිපථය වෙනස් නොකර fault එකක් පරීක්ෂා කරන්න. ප්‍රතිචාරය බලලා, මිනුම් සසඳලා ප්‍රතිඵල save කරන්න.</span></p><a class="text-action" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.6.0"><span lang="en" data-l="en">View GitHub release</span><span lang="si" data-l="si">GitHub release එක බලන්න</span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <div class="release-list"><details class="release-detail"><summary><span><span lang="en" data-l="en">Circuit Lab &amp; engineering studies</span><span lang="si" data-l="si">Circuit Lab සහ විශ්ලේෂණ</span></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p><span lang="en" data-l="en">Inspect node voltages and signed power. Run DC, AC, transient and tolerance studies, and compare healthy, open and shorted loads.</span><span lang="si" data-l="si">Node voltages සහ signed power බලන්න. DC, AC, transient හා tolerance studies කරලා සාමාන්‍ය, open සහ short ප්‍රතිඵල සසඳන්න.</span></p></details>
+  <details class="release-detail"><summary><span><span lang="en" data-l="en">Converters, logic &amp; protection</span><span lang="si" data-l="si">Converters, logic සහ protection</span></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p><span lang="en" data-l="en">Explore PWM buck/boost stages, flip-flops, counters, and a separate wye/delta feeder worksheet. Protection timings are training estimates, not manufacturer ratings.</span><span lang="si" data-l="si">PWM buck/boost converters, flip-flops, counters සහ වෙනම wye/delta feeder worksheet එක පරීක්ෂා කරන්න. Protection වේලාවන් පුහුණු ගණනය කිරීම් මිස නිෂ්පාදක සහතික කළ ratings නොවේ.</span></p></details>
+  <details class="release-detail"><summary><span><span lang="en" data-l="en">Machines, Field Lab &amp; Trace</span><span lang="si" data-l="si">Machines, Field Lab සහ Trace</span></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p><span lang="en" data-l="en">Run a weigh-batch mixer or a box sorter from ladder logic. Field Lab includes 120 device profiles, and Test Bench &amp; Trace lets you inspect PLC responses scan by scan.</span><span lang="si" data-l="si">Ladder program එකෙන් batch mixer එකක් හෝ box sorter එකක් දුවවන්න. Field Lab හි device profiles 120ක් සහ Test Bench හා Trace මගින් PLC ප්‍රතිචාර පරීක්ෂා කරන්න පුළුවන්.</span></p></details>
+  <details class="release-detail"><summary><span><span lang="en" data-l="en">Save only what you need</span><span lang="si" data-l="si">අවශ්‍ය කොටස් විතරක් save කරන්න</span></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary><p><span lang="en" data-l="en">Save selected ladder, 3D Cell, Fluid and Circuit Lab sections together or separately. Export study results as CSV, JSON or an HTML report.</span><span lang="si" data-l="si">තෝරාගත් Ladder, 3D Cell, Fluid සහ Circuit Lab කොටස් එකට හෝ වෙන වෙනම save කරන්න. ප්‍රතිඵල CSV, JSON හෝ HTML වාර්තාවක් ලෙස ගන්න.</span></p></details> </div></section><section class="community" id="reviews"><div class="wrap section">
+  <div class="section-mark"><span>04</span><i></i><span lang="en" data-l="en">Community</span><span lang="si" data-l="si">පරිශීලක අදහස්</span></div><div class="section-intro"><h2><span lang="en" data-l="en">From the workbench.</span><span lang="si" data-l="si">ඔයාගේ අත්දැකීම.</span></h2><p><span lang="en" data-l="en">Used Automate Lab in a lab or a class? Share what worked and what you would change.</span><span lang="si" data-l="si">Automate Lab එක ප්‍රායෝගික වැඩකට හෝ පාඩමකට භාවිත කළාද? හොඳ දේත් වෙනස් කළ යුතු දේත් කියන්න.</span></p></div>
+  <div class="metrics"><div><small><span lang="en" data-l="en">Installer downloads</span><span lang="si" data-l="si">Installer downloads</span></small><strong id="dl-total">3</strong><span><span lang="en" data-l="en">Across available public releases</span><span lang="si" data-l="si">දැනට තිබෙන public releases සියල්ලේ එකතුව</span></span></div>
+  <div><small><span lang="en" data-l="en">Latest release downloads</span><span lang="si" data-l="si">අලුත්ම release එකේ downloads</span></small><strong id="dl-current">1</strong><span>Automate Lab v1.6.0</span></div>
+  <div><small><span lang="en" data-l="en">Community rating</span><span lang="si" data-l="si">පරිශීලක ඇගයීම</span></small><strong id="review-mean">—</strong><span id="review-amount"><span lang="en" data-l="en">Approved reviews</span><span lang="si" data-l="si">අනුමත කළ reviews</span></span></div></div>
+  <p id="dl-status" class="source-note" role="status"><span lang="en" data-l="en">Source: GitHub installer downloads, not unique users. Last checked: 2026-12-22.</span><span lang="si" data-l="si">මූලාශ්‍රය: GitHub installer downloads. මෙය වෙන වෙනම පරිශීලකයින් ගණන නොවේ. අවසන් පරීක්ෂාව: 2026-12-22.</span></p>
+  <div class="feedback-grid"><div class="feedback-feed"><div class="panel-head"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 3 5 3 2 4v14c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-6-1-10 1Zm0 0v15"/></svg><span lang="en" data-l="en">Reviews &amp; comments</span><span lang="si" data-l="si">Reviews සහ comments</span></span><span class="feedback-state"><span lang="en" data-l="en">Moderated</span><span lang="si" data-l="si">අනුමැතියෙන් පළ වේ</span></span></div><div id="review-feed" aria-live="polite"><p><span lang="en" data-l="en">Checking for approved reviews…</span><span lang="si" data-l="si">අනුමත reviews පරීක්ෂා කරමින්…</span></p></div><noscript><p>Enable JavaScript to load public feedback, or <a href="https://github.com/jeewarangamaleesha5-png/automate-lab/issues">view feedback on GitHub</a>.</p></noscript></div>
+  <div class="feedback-form"><h3><span lang="en" data-l="en">Write a review</span><span lang="si" data-l="si">Review එකක් ලියන්න</span></h3><form id="review-form" class="js-only">
+    <fieldset><legend><span lang="en" data-l="en">Your rating</span><span lang="si" data-l="si">ඔයාගේ ඇගයීම</span></legend><div class="stars" id="star-picker"><input type="radio" class="star-radio" name="stars" id="star-1" value="1" required><label for="star-1" class="star-label" data-star="1"><span aria-hidden="true">★</span><span class="sr"><span lang="en" data-l="en">1 out of 5</span><span lang="si" data-l="si">5න් 1</span></span></label><input type="radio" class="star-radio" name="stars" id="star-2" value="2" required><label for="star-2" class="star-label" data-star="2"><span aria-hidden="true">★</span><span class="sr"><span lang="en" data-l="en">2 out of 5</span><span lang="si" data-l="si">5න් 2</span></span></label><input type="radio" class="star-radio" name="stars" id="star-3" value="3" required><label for="star-3" class="star-label" data-star="3"><span aria-hidden="true">★</span><span class="sr"><span lang="en" data-l="en">3 out of 5</span><span lang="si" data-l="si">5න් 3</span></span></label><input type="radio" class="star-radio" name="stars" id="star-4" value="4" required><label for="star-4" class="star-label" data-star="4"><span aria-hidden="true">★</span><span class="sr"><span lang="en" data-l="en">4 out of 5</span><span lang="si" data-l="si">5න් 4</span></span></label><input type="radio" class="star-radio" name="stars" id="star-5" value="5" required><label for="star-5" class="star-label" data-star="5"><span aria-hidden="true">★</span><span class="sr"><span lang="en" data-l="en">5 out of 5</span><span lang="si" data-l="si">5න් 5</span></span></label></div><output class="star-count" id="rating-text"><span lang="en" data-l="en">Choose 1–5 stars</span><span lang="si" data-l="si">තරු 1–5ක් තෝරන්න</span></output></fieldset>
+    <label for="review-body"><span lang="en" data-l="en">Your comment</span><span lang="si" data-l="si">ඔයාගේ අදහස</span></label><textarea id="review-body" name="review" rows="4" minlength="5" maxlength="500" required aria-describedby="review-policy" placeholder="What did you build or test?"></textarea>
+    <p class="form-note" id="review-policy"><span lang="en" data-l="en">GitHub sign-in required. Your submission is public on GitHub. Only owner-approved reviews appear here. Please leave out email addresses and private project details.</span><span lang="si" data-l="si">GitHub sign-in අවශ්‍යයි. ඔයාගේ අදහස GitHub එකේ public වෙනවා. මෙහි පෙන්වන්නේ අයිතිකරු අනුමත කළ reviews විතරයි. Email හෝ පෞද්ගලික project විස්තර ඇතුළත් කරන්න එපා.</span></p>
+    <div class="submit-line"><button type="submit" class="btn dark-btn"><span lang="en" data-l="en">Continue on GitHub</span><span lang="si" data-l="si">GitHub වෙත යන්න</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></button><span id="chars">0 / 500</span></div><p class="form-status" id="review-submit-status" aria-live="polite"></p>
+  </form><noscript><a href="https://github.com/jeewarangamaleesha5-png/automate-lab/issues/new?template=website-review.md">Write a public review on GitHub</a></noscript></div></div>
+</div></section><section id="install" class="wrap section install-grid"><div>
+  <div class="section-mark"><span>05</span><i></i><span lang="en" data-l="en">Install &amp; verify</span><span lang="si" data-l="si">Install කිරීම හා තහවුරු කිරීම</span></div><h2><span lang="en" data-l="en">Set up your lab.</span><span lang="si" data-l="si">ඔයාගේ lab එක සූදානම් කරගන්න.</span></h2><p class="intro-text"><span lang="en" data-l="en">Windows 10 or 11, 64-bit. One installer, no archive to extract.</span><span lang="si" data-l="si">Windows 10 හෝ 11, 64-bit. Installer එක කෙළින්ම භාවිත කරන්න; archive extract කරන්න ඕනෙ නැහැ.</span></p>
+  <ol class="install-steps"><li><span class="step-num">01</span><div><h3><span lang="en" data-l="en">Back up before upgrading</span><span lang="si" data-l="si">Update කරන්න කලින් backup කරන්න</span></h3><p><span lang="en" data-l="en">Choose File → Export project, then close Automate Lab.</span><span lang="si" data-l="si">File → Export project තෝරලා Automate Lab වහන්න.</span></p></div></li>
+  <li><span class="step-num">02</span><div><h3><span lang="en" data-l="en">Verify and install</span><span lang="si" data-l="si">තහවුරු කර install කරන්න</span></h3><p><span lang="en" data-l="en">Download the installer from this page. It is unsigned. Compare the SHA-256 checksum before opening it, then review the licence.</span><span lang="si" data-l="si">මේ පිටුවෙන් installer එක ලබාගන්න. එය digitally signed නොවේ. Open කරන්න කලින් SHA-256 අගය සසඳා, licence එක කියවන්න.</span></p></div></li>
+  <li><span class="step-num">03</span><div><h3><span lang="en" data-l="en">Open your workspace</span><span lang="si" data-l="si">වැඩබිම විවෘත කරන්න</span></h3><p><span lang="en" data-l="en">Launch Automate Lab from Start. A blank project opens in STOP. Use File → Projects to reopen saved work.</span><span lang="si" data-l="si">Start menu එකෙන් Automate Lab විවෘත කරන්න. හිස් project එකක් STOP තත්ත්වයෙන් ලැබෙනවා. කලින් වැඩ සඳහා File → Projects තෝරන්න.</span></p></div></li></ol></div>
+  <aside class="install-panel"><small class="eyebrow on-dark"><span class="status-dot"></span><span lang="en" data-l="en">Windows release</span><span lang="si" data-l="si">Windows release</span></small><h3>Automate Lab <em>1.6.0</em></h3><p class="micro">WINDOWS x64 · 122.1 MB</p><a class="btn bright" href="https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg><span lang="en" data-l="en">Download installer</span><span lang="si" data-l="si">Installer එක ගන්න</span></a>
+  <div class="hash-area"><div><span>SHA-256</span><button id="copy-hash" type="button" class="mini-btn js-only"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg><span id="copy-label"><span lang="en" data-l="en">Copy</span><span lang="si" data-l="si">Copy</span></span></button></div><code id="sha-value">752938AA04A838E60FCE15AB60CC2AFC707950A6DDF6797C0F7394E2A368353A</code></div>
+  <div class="guide-links"><span><span lang="en" data-l="en">PLC guides · v1.4.3 (PDF)</span><span lang="si" data-l="si">PLC මාර්ගෝපදේශ · v1.4.3 (PDF)</span></span><a href="Automate-Lab-User-Guide.pdf" target="_blank" rel="noopener">English <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="Automate-Lab-User-Guide-Sinhala.pdf" target="_blank" rel="noopener" lang="si">සිංහල <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></aside>
+</section></main>
+<footer><div class="wrap"><div class="footer-top"><a class="brand" href="#top"><img src="images/icon.png" width="30" height="30" alt=""><b>Automate<span>Lab</span></b></a><div><a href="https://maleesha.site/" rel="author noopener">Portfolio</a><a href="https://www.linkedin.com/in/maleesha-jeewaranga-b86450418/" rel="noopener">LinkedIn</a><a href="https://github.com/jeewarangamaleesha5-png/automate-lab" rel="noopener">GitHub</a><a href="LICENSE.txt"><span lang="en" data-l="en">Licence</span><span lang="si" data-l="si">බලපත්‍රය</span></a></div></div>
+  <p><span lang="en" data-l="en">For education and simulation. Do not use the results to control real machinery or certify electrical protection.</span><span lang="si" data-l="si">අධ්‍යාපනික simulation සඳහා පමණි. සැබෑ යන්ත්‍ර පාලනයට හෝ ආරක්ෂණ උපකරණ සහතික කිරීමට ප්‍රතිඵල භාවිත නොකරන්න.</span></p><small>© 2026 Maleesha Jeewaranga Mihisara De Silva. All rights reserved.</small></div></footer>
+<script src="assets/community.js" defer></script></body></html>

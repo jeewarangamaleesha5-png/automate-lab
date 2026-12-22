@@ -18,10 +18,14 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 1.6.0 — Windows x64 installer](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.6.0/Automate-Lab-Setup-1.6.0.exe) · 122.1 MB · unsigned.
+Automate Lab 1.4.3 for Windows 10/11 (64-bit): https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.4.3/Automate-Lab-Setup-1.4.3.exe
 
-SHA-256: `752938AA04A838E60FCE15AB60CC2AFC707950A6DDF6797C0F7394E2A368353A`
+SHA-256: `53F197103EBB72C82A63188BE937BB17DF7CBE1F6997FF24E66DECF69951EF70`
 
-Circuit Lab includes wire and node tools, signed electrical readings, transient and AC analysis,
-reversible load-fault comparisons, converter studies and a separate educational three-phase feeder worksheet.
-Start with the [voltage-divider exercise](https://malex.maleesha.site/#quick-start).
+## Website feedback and download statistics
+
+Visitors can leave a 1–5-star rating and a comment at [Community](https://malex.maleesha.site/#reviews). Submission opens a prefilled public GitHub Issue; the visitor signs in and presses **Create** on GitHub. Nothing is published to the site by opening the form. Avoid posting private project information. Review discussions can continue on the linked GitHub issue.
+
+**To moderate:** open the [review queue](https://github.com/jeewarangamaleesha5-png/automate-lab/issues?q=is%3Aissue+label%3Awebsite-review), note an issue number and use the [moderation helper](https://malex.maleesha.site/moderate.html). Preview the issue, copy the updated approved list, replace the contents of `community/reviews.json` in GitHub's editor, and commit. Only repository writers can publish. If the list changed while reviewing, start a new preview rather than overwriting it. Use **Remove published review** to withdraw a snapshot. Each GitHub account contributes at most one approved rating. Editing an issue does not change its approved snapshot.
+
+Installer totals come from the `download_count` of uploaded Windows setup assets on currently available non-draft, non-prerelease releases. They represent downloads, not installations or unique users. The page refreshes on visit (15-minute session cache) and labels the last verified figure if GitHub is unavailable. The installer links continue to work without JavaScript.
