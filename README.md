@@ -1,6 +1,6 @@
 # Automate Lab
 
-Offline PLC programming, panel wiring and virtual commissioning software for Windows.
+Offline circuit, PLC, panel wiring, machine and pneumatics simulator for Windows.
 
 **Website and download:** https://malex.maleesha.site/
 
@@ -18,11 +18,13 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 1.8.0 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.8.0/Automate-Lab-Setup-1.8.0.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.8.0)
+[Automate Lab 1.9.0 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.9.0/Automate-Lab-Setup-1.9.0.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.9.0)
 
-SHA-256: `3B2EF01AC9BED6D5CA1C1EB0D4B0E9F27F3144208E018BAA2D9AA274D9E999A2`
+SHA-256: `278FC058FE46DD82E108DA73154E87F7F2D11C1883DC332A436B27F1392E41AB`
 
-New projects open empty and stopped. Build a station in Machines or 3D Cell, choose from [121 components across 13 categories](https://malex.maleesha.site/#parts-library), then run it manually or map virtual PLC I/O. Both views share one design and one simulation clock. The app also includes PLC language editors, Circuit Lab, numbered-port pneumatics, Panel Wiring, Field Lab and Test Bench. No sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+Five labs share one project file: circuits with readable meters, PLC programming, panel wiring, machines in plan view and 3D, and pneumatics. Version 1.9.0 has [377 parts and 31 PLC instructions](https://malex.maleesha.site/#parts-library). New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+
+The website uses the Barlow typeface, which is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
 
 ## Website feedback and download statistics
 
