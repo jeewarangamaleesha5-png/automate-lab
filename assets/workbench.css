@@ -146,9 +146,21 @@ input[type="range"] {flex:1;min-width:60px;width:100%;height:26px;margin:0;accen
 .trio .thumb p {color:var(--ink-2)}
 @media (max-width:900px) {.trio {grid-template-columns:1fr;max-width:640px}}
 
+/* Ready circuits */
+.feature {display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,3.4vw,56px);align-items:center;margin-bottom:clamp(44px,5vw,76px)}
+.feature.flip {grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr)} .feature.flip .shot {order:-1}
+.feature h3 {margin:0 0 12px} .feature p {color:var(--ink-2)} .feature .shot {margin-top:0} .feature .facts {margin-bottom:0}
+.circuit-lists {display:grid;grid-template-columns:2fr 1fr 1fr;gap:34px 30px;align-items:start}
+.ready h3 {display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:27px;padding-bottom:9px;border-bottom:5px solid var(--c)} .ready h3 span {font:600 17px var(--text);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ready.pe h3 {border-image:repeating-linear-gradient(90deg,var(--pe) 0 14px,var(--pe2) 14px 28px) 5}
+.ready ul {list-style:none;margin:0;padding:0;font-size:16px;line-height:1.35} .ready li {padding:8px 2px;border-bottom:1px solid #cfd6d4;break-inside:avoid} .ready.two ul {columns:2;column-gap:30px} .ready .thumb {margin-top:28px}
+@media (max-width:1120px) {.feature,.feature.flip {grid-template-columns:1fr;gap:26px} .feature.flip .shot {order:0} .circuit-lists {grid-template-columns:1fr 1fr} .ready.two {grid-column:1/-1}}
+@media (max-width:620px) {.circuit-lists {grid-template-columns:1fr} .ready.two ul {columns:1}}
+
 /* Release notes */
 .changes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid var(--rule)}
 .changes>div {padding:22px 0;border-bottom:1px solid var(--rule)} .changes h3 {font-size:26px;margin-bottom:7px} .changes p {color:var(--ink-2)}
+.older {margin-top:26px} .older summary {cursor:pointer;font-weight:600;padding:12px 2px;width:fit-content;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--meter)} .older[open] summary {margin-bottom:14px}
 
 /* Reviews */
 .community {background:var(--cabinet-low);border-block:1px solid var(--rule)}
