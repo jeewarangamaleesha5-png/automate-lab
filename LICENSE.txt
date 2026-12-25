@@ -31,22 +31,25 @@ agree to these terms. If you do not agree, do not install or use it.
 
 4. THIRD-PARTY COMPONENTS
    The Software includes open-source components, such as Electron, React,
-   three.js, CodeMirror, Lucide and ws, that remain the property of their
+   three.js, CodeMirror and Lucide, that remain the property of their
    respective authors. They are provided under their own licences, listed in
    THIRD-PARTY-NOTICES.txt. Nothing in this agreement limits rights granted by
    those licences for those components.
 
 5. TRADEMARKS AND REFERENCES
    Names such as Siemens, SIMATIC, Schneider Electric, Modicon, CODESYS,
-   Beckhoff, TwinCAT, Endress+Hauser, Festo, SMC and Omron belong to their
+   Beckhoff, TwinCAT, Mitsubishi Electric, Xinje, Endress+Hauser, Festo, SMC,
+   Omron, Arduino, Espressif, Raspberry Pi and Adafruit belong to their
    respective owners. They are used only to describe reference material. The
    Software is not affiliated with, endorsed by or a product of those
    companies and does not emulate their controllers.
 
 6. SIMULATION ONLY - NO SAFETY USE
-   The Software is an offline training and simulation tool. It is not a
-   safety-rated system and has not been validated for controlling machines,
-   designing protection, or verifying safety functions. Do not use its results
+   The Software is a training and simulation tool. It is not a safety-rated
+   system and has not been validated for controlling machines, designing
+   protection, or verifying safety functions. The PLC connection is meant for
+   tests on the desk; never let it move a real machine without independent
+   safety devices. Do not use its results
    as the sole basis for work on real electrical, pneumatic, hydraulic or
    machinery installations.
 
@@ -64,6 +67,12 @@ agree to these terms. If you do not agree, do not install or use it.
    This licence ends automatically if you breach it. You must then stop using
    the Software and delete all copies.
 
-10. PERMISSIONS
+10. NETWORK ACCESS
+   Once a day the Software asks GitHub for the number of the newest version.
+   The request contains no project data and no personal data entered in the
+   Software; it can be switched off under Preferences. A PLC connection is
+   made only when you start it, to the address that you enter.
+
+11. PERMISSIONS
    For permission to sell, distribute or use the Software commercially,
    contact the Owner, Maleesha Jeewaranga Mihisara De Silva.

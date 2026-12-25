@@ -1,6 +1,6 @@
 # Automate Lab
 
-Offline circuit, PLC, panel wiring, machine and pneumatics simulator for Windows.
+PLC, control panel, circuit, pneumatics, hydraulics and 3D machine simulator for Windows. Works offline.
 
 **Website and download:** https://malex.maleesha.site/
 
@@ -18,11 +18,11 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 1.9.0 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v1.9.0/Automate-Lab-Setup-1.9.0.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v1.9.0)
+[Automate Lab 3.0.0 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v3.0.0/Automate-Lab-Setup-3.0.0.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v3.0.0)
 
-SHA-256: `278FC058FE46DD82E108DA73154E87F7F2D11C1883DC332A436B27F1392E41AB`
+SHA-256: `52CA83107646EA29D9F45556ACD56016DAE3B41BF214E2284520BFC0565B3567`
 
-Five labs share one project file: circuits with readable meters, PLC programming, panel wiring, machines in plan view and 3D, and pneumatics. Version 1.9.0 has [377 parts and 31 PLC instructions](https://malex.maleesha.site/#parts-library). New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 3.0.0 has [607 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), 42 guided exercises, 30 calculators and a Modbus TCP connection for CODESYS and other PLCs. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
 
 The website uses the Barlow typeface, which is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
 

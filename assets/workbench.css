@@ -132,6 +132,12 @@ input[type="range"] {flex:1;min-width:60px;width:100%;height:26px;margin:0;accen
 .thumb {display:block;text-decoration:none} .thumb img {display:block;width:100%;height:auto;border-radius:7px;box-shadow:0 0 0 1px #0d18253d;background:#c7cfcd}
 .thumb span {display:block;margin-top:9px;font-weight:600;line-height:1.3} .thumb small {display:block;font-size:15px;color:var(--ink-2);line-height:1.38;margin-top:2px} .thumb:hover img {box-shadow:0 0 0 3px var(--meter)}
 
+/* Learn, calculate, connect */
+.trio {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 28px}
+.trio .thumb h3 {font-size:27px;margin:18px 0 7px;color:var(--ink)}
+.trio .thumb p {color:var(--ink-2)}
+@media (max-width:900px) {.trio {grid-template-columns:1fr;max-width:640px}}
+
 /* Release notes */
 .changes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;border-top:1px solid var(--rule)}
 .changes>div {padding:22px 0;border-bottom:1px solid var(--rule)} .changes h3 {font-size:26px;margin-bottom:7px} .changes p {color:var(--ink-2)}
