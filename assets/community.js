@@ -1,7 +1,7 @@
 // Read public release metadata and owner-published snapshots. No write credentials in the browser.
 'use strict';
 (() => {
-  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "3.0.1", "total": 11, "featured": 0, "verifiedAt": "2026-12-25T04:23:54Z", "marker": "<!-- automate-lab-review:v1 -->"};
+  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "3.0.2", "total": 14, "featured": 0, "verifiedAt": "2026-12-25T06:50:42Z", "marker": "<!-- automate-lab-review:v1 -->"};
   const byId = id => document.getElementById(id);
   const githubHome = 'https://github.com/' + site.repo;
   const api = 'https://api.github.com/repos/' + site.repo;

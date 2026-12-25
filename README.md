@@ -18,11 +18,11 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 3.0.1 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v3.0.1/Automate-Lab-Setup-3.0.1.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v3.0.1)
+[Automate Lab 3.0.2 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v3.0.2/Automate-Lab-Setup-3.0.2.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v3.0.2)
 
-SHA-256: `6ACF2A248AE1CF47AFBC53E86A23632832AF86197A8F6252FDBF676E186F8E65`
+SHA-256: `95ACA1A022B8D8B65CD604885201625552201F40A2D53DCEE3143570F4A4C79B`
 
-Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 3.0.1 has [607 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), 42 guided exercises, 30 calculators and a Modbus TCP connection for CODESYS and other PLCs. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 3.0.2 has [607 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), 42 guided exercises, 30 calculators and a Modbus TCP connection for CODESYS and other PLCs. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
 
 The website uses the Barlow typeface, which is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
 
