@@ -18,11 +18,11 @@ The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 3.1.1 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v3.1.1/Automate-Lab-Setup-3.1.1.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v3.1.1)
+[Automate Lab 3.1.2 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v3.1.2/Automate-Lab-Setup-3.1.2.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v3.1.2)
 
-SHA-256: `03254030B1C109406FEA7EEF41E0A24146A5D434C83B4C6188E0C0EB2199A6AC`
+SHA-256: `64801FEEC9F7E597E6FA8B0E6641109B9F26C90117A3CCADEB94527E3C8D48E2`
 
-Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 3.1.1 has [653 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), [48 ready circuits](https://malex.maleesha.site/#circuits) for motor control, industrial panels and smart homes, a circuit diagram that is drawn from the panel wiring, a wiring check that explains and repairs mistakes, 54 guided exercises, 30 calculators and a Modbus TCP connection for CODESYS and other PLCs. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 3.1.2 has [653 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), [48 ready circuits](https://malex.maleesha.site/#circuits) for motor control, industrial panels and smart homes, a circuit diagram that is drawn from the panel wiring, a wiring check that explains and repairs mistakes, 54 guided exercises, 30 calculators and a Modbus TCP connection for CODESYS and other PLCs. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
 
 The website uses the Barlow typeface, which is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
 
