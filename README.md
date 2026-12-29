@@ -14,7 +14,7 @@ Automate Lab (formerly Malex Automation Studio) is proprietary software. It is l
 modifying the software or this website without the owner's written permission is prohibited.
 See [LICENSE.txt](LICENSE.txt).
 
-Two labs are free with an account, the full licence opens all five, and schools can ask for a free code: https://malex.maleesha.site/#licence
+Two labs are free with an account, and schools can ask for a free code: https://malex.maleesha.site/#licence
 
 The software is a simulation and training tool. It is not a safety system.
 
