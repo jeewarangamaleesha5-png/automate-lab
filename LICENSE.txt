@@ -1,18 +1,45 @@
 AUTOMATE LAB
 END-USER LICENSE AGREEMENT
+Version 4.0
 
 Copyright (c) 2026 Maleesha Jeewaranga Mihisara De Silva. All rights reserved.
 
-Automate Lab (formerly Matrix Lab and Malex Automation Studio) (the "Software") is owned by Maleesha Jeewaranga Mihisara De Silva (the "Owner").
-The Software is licensed, not sold. By installing or using the Software you
-agree to these terms. If you do not agree, do not install or use it.
+Automate Lab (formerly Matrix Lab and Malex Automation Studio) (the "Software")
+is owned by Maleesha Jeewaranga Mihisara De Silva (the "Owner"). The Software
+is licensed, not sold. By installing or using the Software you agree to these
+terms. If you do not agree, do not install or use it.
 
-1. PERMITTED USE
-   You may install and use one copy of the Software for your own personal,
-   educational or internal evaluation purposes, unless the Owner gives you
-   different written permission.
+1. LICENCES
+   The Software has five labs. A licence decides which of them open.
+   a) Free licence: for one person with an account, two labs of your choice.
+      The choice can be changed at the times that the Software shows.
+   b) Full licence: all five labs, for the person or organisation, the time
+      and the number of computers that are shown in it. It starts when the
+      Owner approves your request.
+   c) School licence: labs that the Owner chooses, free of charge, on the
+      computers of a school that the Owner has accepted, for teaching and
+      learning at that school.
+   The start page, the exercises list, the calculators, the help and the
+   project report need no licence. Your projects belong to you: they stay on
+   your computer and can be exported whatever licence you have.
 
-2. RESTRICTIONS
+2. PERMITTED USE
+   Within your licence you may install and use the Software for your own
+   personal, educational or internal evaluation purposes, unless the Owner
+   gives you different written permission.
+
+3. ACCOUNT, LICENCE FILES AND SCHOOL CODES
+   Give true details, keep your password secret and use only your own
+   account. An account, a licence file or a school code may not be passed on
+   to people or schools that it was not made for. Do not remove, change or
+   work around the check of the licence.
+
+4. PAYMENT
+   The price and the time of a full licence are shown before you ask for it.
+   Rights that the law gives to you as a consumer are not limited by this
+   agreement.
+
+5. RESTRICTIONS
    Without the Owner's prior written permission you must not:
    a) sell, resell, rent, lease, lend or sublicense the Software;
    b) distribute, publish, upload or share the Software, its installer or
@@ -24,12 +51,21 @@ agree to these terms. If you do not agree, do not install or use it.
       applicable law expressly permits this despite this restriction;
    f) remove, hide or change any copyright, ownership or licence notice.
 
-3. OWNERSHIP
+6. COMMUNITY
+   What you post in the community is yours, and you are responsible for it.
+   You allow the Owner to store it and to show it on the website and in the
+   Software, and you allow other members to open the projects that you share
+   and to change their copy. The community rules on the website apply. The
+   Owner may delete posts and close accounts that break them. The Owner does
+   not check posts before they appear and is not responsible for what other
+   people write or share.
+
+7. OWNERSHIP
    The Owner keeps all right, title and interest in the Software, including
    its design, interface, simulation models and documentation, except for the
-   third-party components described in section 4.
+   third-party components described in section 8.
 
-4. THIRD-PARTY COMPONENTS
+8. THIRD-PARTY COMPONENTS
    The Software includes open-source components, such as Electron, React,
    three.js, CodeMirror and Lucide, and recordings of machines, such as those
    of the project Work With Sounds, that remain the property of their
@@ -37,43 +73,49 @@ agree to these terms. If you do not agree, do not install or use it.
    THIRD-PARTY-NOTICES.txt. Nothing in this agreement limits rights granted by
    those licences for those components.
 
-5. TRADEMARKS AND REFERENCES
+9. TRADEMARKS AND REFERENCES
    Names such as Siemens, SIMATIC, Schneider Electric, Modicon, CODESYS,
    Beckhoff, TwinCAT, Mitsubishi Electric, Xinje, Endress+Hauser, Festo, SMC,
-   Omron, Arduino, Espressif, Raspberry Pi and Adafruit belong to their
-   respective owners. They are used only to describe reference material. The
-   Software is not affiliated with, endorsed by or a product of those
-   companies and does not emulate their controllers.
+   Omron, Arduino, Espressif, Raspberry Pi, Adafruit, Google and Firebase
+   belong to their respective owners. They are used only to describe reference
+   material or services. The Software is not affiliated with, endorsed by or a
+   product of those companies and does not emulate their controllers.
 
-6. SIMULATION ONLY - NO SAFETY USE
+10. SIMULATION ONLY - NO SAFETY USE
    The Software is a training and simulation tool. It is not a safety-rated
    system and has not been validated for controlling machines, designing
    protection, or verifying safety functions. The PLC connection is meant for
    tests on the desk; never let it move a real machine without independent
-   safety devices. Do not use its results
-   as the sole basis for work on real electrical, pneumatic, hydraulic or
-   machinery installations.
+   safety devices. Do not use its results as the sole basis for work on real
+   electrical, pneumatic, hydraulic or machinery installations.
 
-7. NO WARRANTY
-   To the maximum extent permitted by law, the Software is provided "AS IS",
-   without warranty of any kind, express or implied.
+11. NO WARRANTY
+   To the maximum extent permitted by law, the Software, the website and the
+   community are provided "AS IS" and as available, without warranty of any
+   kind, express or implied.
 
-8. LIMITATION OF LIABILITY
+12. LIMITATION OF LIABILITY
    To the maximum extent permitted by law, the Owner is not liable for any
    indirect, incidental, special or consequential damages, or for loss of
    data, profits or equipment, arising from the use of or inability to use the
-   Software.
+   Software, the website or the community. Keep your own copies of important
+   projects.
 
-9. TERMINATION
+13. TERMINATION
    This licence ends automatically if you breach it. You must then stop using
    the Software and delete all copies.
 
-10. NETWORK ACCESS
-   Once a day the Software asks GitHub for the number of the newest version.
-   The request contains no project data and no personal data entered in the
-   Software; it can be switched off under Preferences. A PLC connection is
-   made only when you start it, to the address that you enter.
+14. NETWORK ACCESS AND PERSONAL DATA
+   To check a licence, the Software asks the server of Automate Lab when it
+   starts, and needs an answer at least about every 45 days. The question
+   names the account or the school code and a code of the computer; it contains
+   no project data and no usage data. Posts, pictures and projects are sent
+   only when you post them. Once a day the Software asks GitHub for the number
+   of the newest version; this can be switched off under Preferences. A PLC
+   connection is made only when you start it, to the address that you enter.
+   Which personal data are kept, why, and how you delete them is described in
+   the privacy notice: https://malex.maleesha.site/privacy.html
 
-11. PERMISSIONS
+15. PERMISSIONS
    For permission to sell, distribute or use the Software commercially,
    contact the Owner, Maleesha Jeewaranga Mihisara De Silva.

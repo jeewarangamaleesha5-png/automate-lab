@@ -1,7 +1,7 @@
 // Read public release metadata and owner-published snapshots. No write credentials in the browser.
 'use strict';
 (() => {
-  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "3.2.0", "total": 23, "featured": 0, "verifiedAt": "2026-12-26T20:27:21Z", "marker": "<!-- automate-lab-review:v1 -->"};
+  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "4.0.0", "total": 26, "featured": 0, "verifiedAt": "2026-12-29T18:03:37Z", "marker": "<!-- automate-lab-review:v1 -->"};
   const byId = id => document.getElementById(id);
   const githubHome = 'https://github.com/' + site.repo;
   const api = 'https://api.github.com/repos/' + site.repo;
@@ -174,6 +174,11 @@
     status.replaceChildren(document.createTextNode('Finish with Create on GitHub. Nothing is submitted yet. '), follow);
     window.open(link.href,'_blank','noopener,noreferrer');
   });
+  // Whoever is signed in in this browser sees the own name in the head of the page.
+  try {
+    const kept = JSON.parse(localStorage.getItem('automate.account.1') || 'null');
+    if (kept?.signin) byId('account-link').textContent = kept.person?.name?.split(' ')[0] || 'My account';
+  } catch { /* shown as signed out */ }
   renderForm();
   void loadCounts();
   void loadReviews();
