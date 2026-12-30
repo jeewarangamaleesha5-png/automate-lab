@@ -1,7 +1,7 @@
 // Read public release metadata and owner-published snapshots. No write credentials in the browser.
 'use strict';
 (() => {
-  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "4.0.1", "total": 28, "featured": 0, "verifiedAt": "2026-12-30T08:49:57Z", "marker": "<!-- automate-lab-review:v1 -->"};
+  const site = {"repo": "jeewarangamaleesha5-png/automate-lab", "version": "4.0.1", "total": 33, "featured": 3, "earlier": 27, "verifiedAt": "2026-12-30T08:49:57Z", "marker": "<!-- automate-lab-review:v1 -->"};
   const byId = id => document.getElementById(id);
   const githubHome = 'https://github.com/' + site.repo;
   const api = 'https://api.github.com/repos/' + site.repo;
@@ -49,7 +49,8 @@
     renderCounts();
     if (fresh) return;
     try {
-      let total = 0, featured = 0, found = false;
+      // The downloads of versions that are no longer offered still count.
+      let total = site.earlier, featured = 0, found = false;
       for (let n = 1; n <= 50; n++) {
         const rows = await readJSON(`${api}/releases?per_page=100&page=${n}`, 'default');
         if (!Array.isArray(rows)) throw new Error('Invalid release data');
@@ -85,7 +86,7 @@
     const prefix = counts.status === 'unavailable'
       ? 'Live count unavailable. Last verified: '
       : 'Checked: ';
-    byId('dl-status').textContent = 'GitHub installer downloads, not unique users. ' + prefix + when + '.';
+    byId('dl-status').textContent = 'GitHub installer downloads of all versions, not unique users. ' + prefix + when + '.';
   }
   function cleanRecord(r) {
     return r && Number.isSafeInteger(r.issue) && r.issue > 0 && Number.isSafeInteger(r.authorId) && r.authorId > 0 &&
