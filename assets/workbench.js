@@ -250,3 +250,22 @@ document.documentElement.classList.add('js');
   input.addEventListener('input', filter);
   byId('clear-part-filter').addEventListener('click', () => {input.value = ''; filter(); input.focus();});
 })();
+
+// ---------- The full licence. The owner sets the price on his page; until then it is not out yet. ----------
+(async () => {
+  const button = byId('plan-button'), place = 'projects/automate-lab-7a6b2/databases/(default)/documents';
+  if (!button) return;
+  try {
+    const response = await fetch(`https://firestore.googleapis.com/v1/${place}:batchGet`, {
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(10000),
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({documents:[place + '/config/public'], mask:{fieldPaths:['price','period']}}),
+    });
+    const fields = (await response.json())[0].found?.fields, price = fields?.price?.stringValue?.trim(), period = fields?.period?.stringValue?.trim() || '';
+    if (!price) return;
+    for (const [id, text] of [['plan-price', `${price} ${period}`.trim()], ['plan-amount', price], ['plan-period', period]]) if (byId(id)) byId(id).textContent = text;
+    const link = document.createElement('a');
+    link.className = 'btn ' + (button.dataset.style || 'dark-btn'); link.href = 'account.html?full'; link.textContent = 'Get the full licence';
+    button.replaceWith(link);
+  } catch { /* the page stays as it is */ }
+})();

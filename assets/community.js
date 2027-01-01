@@ -175,23 +175,6 @@
     status.replaceChildren(document.createTextNode('Finish with Create on GitHub. Nothing is submitted yet. '), follow);
     window.open(link.href,'_blank','noopener,noreferrer');
   });
-  // The owner sets the price of the full licence on his page. Until then the card says that it is not out yet.
-  async function loadPlan() {
-    const place = 'projects/automate-lab-7a6b2/databases/(default)/documents';
-    try {
-      const response = await fetch(`https://firestore.googleapis.com/v1/${place}:batchGet`, {
-        method:'POST', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(10000),
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({documents:[place + '/config/public'], mask:{fieldPaths:['price','period']}}),
-      });
-      const fields = (await response.json())[0].found?.fields, price = fields?.price?.stringValue?.trim();
-      if (!price) return;
-      const link = element('a','Get the full licence','btn dark-btn');
-      link.href = 'account.html?full';
-      byId('plan-price').textContent = `${price} ${fields.period?.stringValue || ''}`.trim();
-      byId('plan-button').replaceWith(link);
-    } catch { /* the card stays as it is */ }
-  }
   // Whoever is signed in in this browser sees the own name in the head of the page.
   try {
     const kept = JSON.parse(localStorage.getItem('automate.account.1') || 'null');
@@ -200,5 +183,4 @@
   renderForm();
   void loadCounts();
   void loadReviews();
-  void loadPlan();
 })();
