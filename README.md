@@ -14,17 +14,17 @@ Automate Lab (formerly Malex Automation Studio) is proprietary software. It is l
 modifying the software or this website without the owner's written permission is prohibited.
 See [LICENSE.txt](LICENSE.txt).
 
-Two labs are free with an account, and schools can ask for a free code: https://malex.maleesha.site/#licence
+All five labs are free with an account at the moment, and schools can ask for a code: https://malex.maleesha.site/#licence
 
 The software is a simulation and training tool. It is not a safety system.
 
 ## Latest download
 
-[Automate Lab 4.0.2 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v4.0.2/Automate-Lab-Setup-4.0.2.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v4.0.2)
+[Automate Lab 4.0.3 for Windows 10/11 x64](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/download/v4.0.3/Automate-Lab-Setup-4.0.3.exe) · [Release notes](https://github.com/jeewarangamaleesha5-png/automate-lab/releases/tag/v4.0.3)
 
-SHA-256: `CC8CDD15D1BEC447CA3662BC0740475E77273B6C5FCF5D4D0A03966AE8230298`
+SHA-256: `C4144DB9872E938903E3370056233F5C4E6690CDD278A1067D2A5C4C54AE2E26`
 
-Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 4.0.2 has [653 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), [48 ready circuits](https://malex.maleesha.site/#circuits) for motor control, industrial panels and smart homes, a circuit diagram that is drawn from the panel wiring, a wiring check that explains and repairs mistakes, 54 guided exercises, 30 calculators, a Modbus TCP connection for CODESYS and other PLCs, and a sound of its own for each machine. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
+Five labs share one project file: PLC programming, panel wiring for 24 V DC and mains, circuits with readable meters and microcontrollers, pneumatics and hydraulics, and machines in 3D. Version 4.0.3 has [653 parts and 41 PLC instructions](https://malex.maleesha.site/#parts-library), [48 ready circuits](https://malex.maleesha.site/#circuits) for motor control, industrial panels and smart homes, a circuit diagram that is drawn from the panel wiring, a wiring check that explains and repairs mistakes, 54 guided exercises, 30 calculators, a Modbus TCP connection for CODESYS and other PLCs, and a sound of its own for each machine. New projects open empty and stopped, and no sample project is bundled. Training models do not replace safety verification, equipment sizing or a physical controller.
 
 The website uses the Barlow typeface, which is licensed under the [SIL Open Font License](assets/fonts/OFL.txt).
 

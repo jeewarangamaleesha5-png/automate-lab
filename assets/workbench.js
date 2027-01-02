@@ -251,18 +251,24 @@ document.documentElement.classList.add('js');
   byId('clear-part-filter').addEventListener('click', () => {input.value = ''; filter(); input.focus();});
 })();
 
-// ---------- The full licence. The owner sets the price on his page; until then it is not out yet. ----------
+// ---------- What is free and what is sold. The owner decides it on his page; without an answer the page stays as it is. ----------
 (async () => {
-  const button = byId('plan-button'), place = 'projects/automate-lab-7a6b2/databases/(default)/documents';
-  if (!button) return;
+  const parts = document.querySelectorAll('[data-when]'), place = 'projects/automate-lab-7a6b2/databases/(default)/documents';
+  if (!parts.length) return;
+  // Until then every lab is free for everybody with an account, unless the owner has decided otherwise.
+  let until = Date.parse('2027-12-31T23:59:59+05:30');
   try {
     const response = await fetch(`https://firestore.googleapis.com/v1/${place}:batchGet`, {
       method:'POST', credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(10000),
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({documents:[place + '/config/public'], mask:{fieldPaths:['price','period']}}),
+      body:JSON.stringify({documents:[place + '/config/public'], mask:{fieldPaths:['price','period','mode','open']}}),
     });
-    const fields = (await response.json())[0].found?.fields, price = fields?.price?.stringValue?.trim(), period = fields?.period?.stringValue?.trim() || '';
-    if (!price) return;
+    const fields = (await response.json())[0].found?.fields || {}, word = name => fields[name]?.stringValue?.trim() || '', price = word('price'), period = word('period'), mode = word('mode');
+    try { until = Math.max(until, JSON.parse(atob(word('open').split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).until || Infinity); } catch { /* no other time is set */ }
+    const now = mode === 'sale' && price ? 'sale' : !['sale','closed'].includes(mode) && Date.now() < until ? 'free' : 'soon';
+    for (const part of parts) part.hidden = !part.dataset.when.split(' ').includes(now);
+    const button = byId('plan-button');
+    if (now !== 'sale' || !button) return;
     for (const [id, text] of [['plan-price', `${price} ${period}`.trim()], ['plan-amount', price], ['plan-period', period]]) if (byId(id)) byId(id).textContent = text;
     const link = document.createElement('a');
     link.className = 'btn ' + (button.dataset.style || 'dark-btn'); link.href = 'account.html?full'; link.textContent = 'Get the full licence';
